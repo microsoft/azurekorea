@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "GitHub Copilot 활동 기록, 이제 GitHub가 남겨 줍니다: Copilot Usage Record를 파헤쳐 봅시다."
+title: "GitHub Copilot 활동 기록, 이제 설정만으로 가능합니다: Copilot agent session streaming"
 author: changjuahn
 tag: [GitHub Copilot, Usage Records, Audit Log Streaming, Azure Blob Storage, Public Preview]
 category: [Update]
