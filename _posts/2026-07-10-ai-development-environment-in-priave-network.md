@@ -5,7 +5,6 @@ author: haewonshin
 tag: [ GitHub Copilot, Copilot CLI, Codex CLI, Foundry Model]
 category: [ Solution ]
 image: assets/images/thumnails/GitHub_Copilot_CLI_Icon.png
-featured: true
 ---
 
 최근 금융권 등 폐쇄망 또는 제한된 네트워크 환경에서 AI 기반 코드 어시스턴트를 활용하고자 하는 니즈가 증가하고 있습니다. 특히 개발자가 기존 터미널과 IDE 환경을 유지하면서도, 조직이 통제하는 모델 엔드포인트와 네트워크 정책 안에서 코드 생성, 명령어 작성, 오류 분석을 수행할 수 있는 구성이 중요해지고 있습니다.

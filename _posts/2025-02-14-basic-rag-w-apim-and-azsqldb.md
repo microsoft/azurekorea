@@ -5,7 +5,6 @@ author: t-suzyvaque
 tag: [APIM, Azure OpenAI, Azure Document Intelligence, RAG, Azure SQL Database, Vector Search]
 category: [Solution]
 image: assets/images/thumnails/suzy_basic_rag.png
-featured: true
 ---
 
 본 블로그는 Azure의 서비스를 사용해 Smart Resume Matching을 구현하는 과정을 다룹니다.

@@ -5,7 +5,6 @@ author: taeyok
 tag: [ Github, Security, GHAS, Code Scanning ]
 category: [ Solution ]
 image: assets/images/thumnails/inspectocat.jpg
-featured: true
 ---
 
 ## 🔐 GHAS(GitHub Advanced Security)란?
