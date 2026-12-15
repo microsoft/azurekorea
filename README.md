@@ -54,6 +54,12 @@ Codespaces에 필요한 환경은 `.devcontainer/devcontainer.json` 파일에 �
 bundle exec jekyll serve --host 0.0.0.0 --livereload --force_polling --baseurl ""
 ```
 
+## Google Analytics 4 설정
+
+1. Google Analytics의 **관리 > 데이터 스트림**에서 배포된 사이트의 웹 스트림을 만들거나 선택하고 `G-...` 형식의 측정 ID를 확인합니다.
+2. 조직의 개인정보 및 쿠키 정책을 확인한 뒤, [_config.yml](_config.yml)의 `google_analytics`에 측정 ID를 입력합니다. 값을 비워 두거나 로컬 개발 모드로 실행하면 태그를 로드하지 않습니다.
+3. `main`에 반영해 GitHub Pages 배포가 완료되면, 배포된 사이트를 열고 Google Analytics의 **실시간** 보고서에서 `page_view` 이벤트를 확인합니다.
+
 ## 포스트 작성 가이드
 
 수정할 부분은 아래와 같습니다.
