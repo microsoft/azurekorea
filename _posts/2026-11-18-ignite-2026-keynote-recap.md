@@ -5,6 +5,7 @@ author: junghunlee
 tag: [ Ignite, Ignite 2026, Microsoft 365 Copilot, Microsoft IQ, Foundry, MAI, Agent 365, Perception ]
 category: [ Update ]
 image: assets/images/thumnails/ignite-2026-keynote.jpg
+featured: true
 ---
 
 Microsoft Ignite 2026 오프닝 키노트의 핵심 내용을 정리했습니다. 

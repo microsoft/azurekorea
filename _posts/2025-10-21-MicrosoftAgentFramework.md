@@ -5,7 +5,6 @@ author: changjuahn
 tag: [Microsoft Agent Framework, AutoGen, Semantic Kernel, Azure AI Foundry, Agentic AI, Open Source]
 category: [Update]
 image: assets/images/changjuahn/maxresdefault.jpg
-featured: true
 ---
 
 전 세계 많은 개발자들이 다음과 같이 물었습니다.

@@ -5,6 +5,7 @@ author: jinsungpark
 tag: [ AX, AI Agent, Microsoft 365 Copilot, Copilot Studio, Power Platform ]
 category: [ Solution ]
 image: assets/images/thumnails/MSFT_Copilot.png
+featured: true
 ---
 
 ## 업무형 AI Agent 전환은 어디서 시작해야 할까?
