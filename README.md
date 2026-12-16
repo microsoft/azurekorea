@@ -11,6 +11,8 @@ npm run dev
 
 [로컬 미리보기](http://localhost:8080/azurekorea/)에서 글을 확인하세요. Eleventy는 `npm run build`로 `_preview/`에 정적 HTML을 생성합니다. 생성된 파일은 수정하거나 커밋하지 않습니다.
 
+블로그 UI를 수정할 때는 [azure-korea-color-guide.md](docs/design/azure-korea-color-guide.md)를 따릅니다. Copilot 작업 지침에도 같은 가이드가 연결되어 있습니다.
+
 ## 레포지토리 복제
 
 1. 회사 GitHub 계정으로 로그인한 뒤 [microsoft/azurekorea](https://github.com/microsoft/azurekorea)에서 **Fork**를 선택합니다.

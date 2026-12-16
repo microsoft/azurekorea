@@ -1,5 +1,5 @@
 # Site
-name: "Azure Tech Blog KR"
+name: "Azure 기술 블로그"
 description: "Microsoft Korea Azure 클라우드 사업부의 현직자들이 직접 쓰는 Korea Azure Tech Blog"
 baseurl: /azurekorea
 google_analytics: 'G-EWH77L1HDW'
