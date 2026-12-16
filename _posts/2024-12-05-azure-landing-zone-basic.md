@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Landing Zone 랜딩존 기초"
 author: yorha
 tag: [ Azure Landing Zone ]

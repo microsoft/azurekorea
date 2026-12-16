@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Data Factory를 이용하여 Page Blob 또는 Append Blob을 Block Blob 으로 변환하기"
 author: jyseong
 tag: [ Azure Data Factory , Azure Storage Account ]

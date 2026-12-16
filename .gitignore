@@ -1,9 +1,6 @@
-_site
-.jekyll-cache/
-.jekyll-metadata
+_preview/
+node_modules/
+.tsupgrader/runtime-validation/
 .DS_Store
 *.swp
-.sass-cache
 *~
-.bundle/
-vendor/bundle/

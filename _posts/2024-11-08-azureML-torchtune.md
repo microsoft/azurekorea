@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure ML에서 torchtune을 사용하여 SLM/LLM 파인 튜닝/평가/양자화 하기"
 author: daekeunkim
 tag: [ Azure, Shadow It, Cost Saving Tips, Azurebestpractice ]

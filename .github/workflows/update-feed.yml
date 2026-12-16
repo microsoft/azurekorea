@@ -1,0 +1,60 @@
+name: Collect Azure updates
+
+on:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: azure-update-feed
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'microsoft/azurekorea'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATA_BRANCH: azure-updates
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Test collector and site
+        run: npm test
+      - name: Prepare data branch
+        run: |
+          if git ls-remote --exit-code --heads origin "$DATA_BRANCH" > /dev/null; then
+            git fetch origin "$DATA_BRANCH"
+            git worktree add -b "$DATA_BRANCH" "$RUNNER_TEMP/azure-feed" FETCH_HEAD
+          else
+            git worktree add -b "$DATA_BRANCH" "$RUNNER_TEMP/azure-feed" HEAD
+          fi
+          echo "UPDATES_DIR=$RUNNER_TEMP/azure-feed/updates" >> "$GITHUB_ENV"
+      - name: Collect and translate Azure RSS
+        run: npm run updates:sync
+        env:
+          MYMEMORY_EMAIL: ${{ vars.MYMEMORY_EMAIL }}
+      - name: Commit daily snapshot
+        working-directory: ${{ runner.temp }}/azure-feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- updates
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: collect daily Azure updates"
+            git push origin "HEAD:refs/heads/$DATA_BRANCH"
+          fi
+      - name: Refresh GitHub Pages
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$SOURCE_BRANCH"

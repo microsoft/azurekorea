@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-16T02:17:30.584Z",
+  "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+  "timeZone": "Asia/Seoul",
+  "items": [
+    {
+      "title": "Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal",
+      "summary": "Use the *replication_lag_seconds* metric in Azure Monitor to determine the length of time a secondary lags behind the primary database.Learn more.",
+      "link": "https://azure.microsoft.com/updates?id=583252",
+      "date": "2026-12-15T19:03:39.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "1f93f3f37532cd811d286fba4a98f9eb25bc67cd68dc9edcf35ef7cfdffcdba3",
+      "titleKo": "일반 제공: Azure 포털에서 Azure SQL Database 지리적 복제본의 동기화 지연 측정",
+      "summaryKo": "Azure Monitor에서 *replication_lag_seconds* 지표를 사용하여 보조 데이터베이스가 기본 데이터베이스보다 얼마나 뒤처지는지 확인합니다. 자세히 알아보기.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2",
+      "summary": "Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premium SSD, which doubles storage capacity with each automa",
+      "link": "https://azure.microsoft.com/updates?id=580100",
+      "date": "2026-12-14T18:39:50.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "b969376cf8626875fe4f8715a19b90b305258c3229fdfb62bd534e91f4ef6c13",
+      "titleKo": "일반 제공: Premium SSD v2용 Azure Database for PostgreSQL 스토리지 자동 확장",
+      "summaryKo": "Azure Database for PostgreSQL은 이제 Premium SSD v2에 대한 스토리지 자동 확장을 제공하므로 수동으로 스토리지 크기를 조정하거나 워크로드를 중단하지 않고도 증가하는 데이터 볼륨을 수용할 수 있습니다. 자동화마다 스토리지 용량을 두 배로 늘리는 프리미엄 SSD와는 달리,",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL",
+      "summary": "We’re excited to announce PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL Flexible Server: azure_ai, pg_diskann, Apache AGE, and pgvector. Together, these extensions help you connect to AI models, generate and work with e",
+      "link": "https://azure.microsoft.com/updates?id=582477",
+      "date": "2026-12-09T18:13:23.000Z",
+      "status": "In preview",
+      "category": "Databases",
+      "sourceHash": "2be4e129c245b4cc885992cd519b14f83e557ea4973c8a7ed55c3ea443eb8b1e",
+      "titleKo": "퍼블릭 프리뷰: Azure Database for PostgreSQL의 AI 확장 스택에 대한 PostgreSQL 19 지원",
+      "summaryKo": "Azure Database for PostgreSQL Flexible Server의 AI 확장 스택(azure_ai, pg_diskann, Apache AGE, pgvector)에 대한 PostgreSQL 19 지원을 발표하게 되어 기쁩니다. 이러한 확장 기능을 함께 사용하면 AI 모델에 연결하고, e를 생성하고, e를 사용하여 작업할 수 있습니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Microsoft Azure now available from new cloud region in Taiwan",
+      "summary": "Microsoft announces the opening of its cloud region in Taiwan to accelerate digital transformation and AI innovation. The Taiwan North region provides Taiwanese customers with local, secure cloud infrastructure, supporting local data residency, low latenc",
+      "link": "https://azure.microsoft.com/updates?id=582662",
+      "date": "2026-12-08T18:30:10.000Z",
+      "status": "Launched",
+      "category": "Regions & Datacenters",
+      "sourceHash": "8cd03f858c91d96fec205b23e4cda67c6534e695989b52e015fbe48d32cdaf52",
+      "titleKo": "일반 제공: 이제 대만 신규 클라우드 리전에서 Microsoft Azure를 이용하실 수 있습니다.",
+      "summaryKo": "Microsoft가 디지털 전환과 AI 혁신을 가속화하기 위해 대만에 클라우드 리전을 개설한다고 발표했습니다. 대만 북부 지역은 대만 고객에게 현지 데이터 보관, 짧은 지연 시간을 지원하는 현지 보안 클라우드 인프라를 제공합니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions",
+      "summary": "Azure App Service and Azure Functions are rolling out post-quantum TLS protection in public Azure. Compatible TLS 1.3 clients automatically negotiate the hybrid X25519MLKEM768 key exchange, combining classical X25519 with post-quantum ML-KEM-768.The rollo",
+      "link": "https://azure.microsoft.com/updates?id=582748",
+      "date": "2026-12-07T18:20:41.000Z",
+      "status": "Launched",
+      "category": "Compute",
+      "sourceHash": "05da77f2cf78209cb2d150a52b103d02455fdc116cfb4de43caa99cf5fac9f43",
+      "titleKo": "일반 제공: Azure App Service 및 Azure Functions용 양자 내성 TLS 키 교환",
+      "summaryKo": "Azure App Service와 Azure Functions는 퍼블릭 Azure에서 양자 내성 TLS 보호 기능을 출시하고 있습니다. 호환되는 TLS 1.3 클라이언트는 기존 X25519와 양자 내성 ML-KEM-768을 결합한 하이브리드 X25519MLKEM768 키 교환을 자동으로 협상합니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces",
+      "summary": "Customers who meet the prerequisites can now open a support case with Databricks directly from their Azure Databricks workspace, using the Get support form. The feature is in Public Preview and is currently available in global Azure public regions only. T",
+      "link": "https://azure.microsoft.com/updates?id=582502",
+      "date": "2026-12-07T17:34:29.000Z",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "sourceHash": "fac3a2a46aeb0a153d185669e0935636f12c7d3bdc13c383b1c9a32d7540341b",
+      "titleKo": "퍼블릭 프리뷰: Azure Databricks 작업 영역에서 직접 Databricks 지원 케이스 제출",
+      "summaryKo": "사전 조건을 충족하는 고객은 이제 지원 받기 양식을 사용하여 Azure Databricks 작업 영역에서 직접 Databricks에 지원 케이스를 개설할 수 있습니다. 이 기능은 공개 프리뷰 단계에 있으며 현재 글로벌 Azure 퍼블릭 리전에서만 사용할 수 있습니다. T",
+      "translated": true,
+      "translatedBy": "mymemory"
+    }
+  ]
+}

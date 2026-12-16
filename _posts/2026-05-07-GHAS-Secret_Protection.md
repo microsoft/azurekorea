@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "DevSecOps 실현을 위한 Secret Protection 활용 방안"
 author: taeyok  
 tag: [ Github, Security, GHAS, Secret Protection ]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "AI Agent의 신원을 묻다, Non-Human Identity의 진화"
 author: t-heeyang
 tag: [ Azure, Entra ID, AI Agent, Security ]

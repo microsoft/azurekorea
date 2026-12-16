@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure 네트워크 이해하기 (3/3)"
 author: rose
 tags: [ Azure, Azure Networking, Hybrid Cloud ]

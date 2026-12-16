@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "적합한 Azure 컨테이너화 전략 선택하기: AKS, App Service, 또는 Container Apps?”"
 author: jyseong
 tag: [ AKS, App Service, Container Apps ]

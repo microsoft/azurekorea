@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Container Apps의 Azure Functions V2로 전환하기"
 author: jyseong
 tag: [ azure container apps ]

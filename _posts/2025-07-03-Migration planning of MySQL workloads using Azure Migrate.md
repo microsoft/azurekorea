@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Migrate를 활용한 MySQL 워크로드 마이그레이션 계획 수립"
 author: jyseong
 tag: [ Azure Migrate, Data, Infrastructure , Update ]

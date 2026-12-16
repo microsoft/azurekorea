@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "제한된 네트워크 환경에서 Agent와 Skill로 확장하는 AI 개발 자동화"
 author: haewonshin
 tag: [ GitHub Copilot, Copilot CLI, Agentic Workflow, Harness Engineering, GitHub Actions, Foundry Model]
@@ -268,7 +267,6 @@ less .github/harness/outputs/agent-output.md
 
 > **제한된 네트워크 환경 확인 사항** 아래 예시의 `actions/checkout@v4`와 `actions/upload-artifact@v4`는 GHES 또는 내부 네트워크에서 사용할 수 있도록 사전에 동기화되거나 허용되어야 합니다. 외부 GitHub Actions marketplace 접근이 차단된 환경이라면 GHES에 번들된 액션, 내부 mirror 또는 shell 기반 대체 절차를 사용해야 합니다.
 
-{% raw %}
 ```yaml
 name: Agentic PR Review
 
@@ -347,7 +345,6 @@ jobs:
             context.md
             agent-output.md
 ```
-{% endraw %}
 
 이 workflow는 agent의 결과를 바로 PR에 반영하지 않고 job summary와 artifact로 남깁니다. PR comment를 자동 작성하거나 코드 변경 PR을 생성하려면 별도 승인 조건과 권한 정책을 먼저 설계하는 것이 좋습니다.
 

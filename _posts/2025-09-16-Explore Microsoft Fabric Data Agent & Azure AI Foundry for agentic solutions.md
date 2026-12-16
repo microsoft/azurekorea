@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Microsoft Fabric 데이터 에이전트와 Azure AI Foundry를 활용한 AI 에이전트 기반 솔루션 탐구"
 author: jyseong
 tag: [ Microsoft Fabric, Azure AI Foundry ]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure App Services 상의 Elasticsearch 사용자 정의 컨테이너"
 author: jyseong
 tag: [ Azure App Services ]

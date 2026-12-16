@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Logic Apps에서 메타데이터와 함께 Parse & Chunk 기능 발표: 컨텍스트를 이해하는 RAG 에이전트 구축하기"
 author: jyseong
 tag: [ AI ]

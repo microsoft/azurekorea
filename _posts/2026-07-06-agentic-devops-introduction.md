@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Agentic DevOps: AI 시대를 위한 에이전트 중심의 개발 문화"
 author: jinsungpark
 tag: [ Agentic DevOps, DevOps, AI, GitHub, GitHub Copilot ]

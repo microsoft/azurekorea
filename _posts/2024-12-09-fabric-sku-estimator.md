@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Microsoft Fabric SKU Estimator 사전 체험 프로그램 참가자 모집"
 author: kiyoungkim
 tag: [ Azure, Microsoft Fabric ]

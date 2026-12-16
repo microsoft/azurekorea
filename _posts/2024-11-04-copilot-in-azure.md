@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Copilot in Azure: Azure Architect 한 분을 24시간 착! 붙여 드릴게요~ Azure portal 에서 만나요~"
 author: srjeon
 tag: [ Azure, Copilot, AI Architects, Azure Portal]

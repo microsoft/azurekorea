@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Web App에 Mkdocs 페이지 배포하기"
 author: jyseong
 tag: [ Azure, Azure Web App, Mkdocs ]

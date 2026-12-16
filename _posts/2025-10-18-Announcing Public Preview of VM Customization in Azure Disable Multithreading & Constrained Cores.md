@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure VM 맞춤 설정 미리보기 공개: 멀티스레딩 끄기 & 코어 개수 제한 기능 제공"
 author: jyseong
 tag: [ virtual machine ]

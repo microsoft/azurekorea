@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Spark가 OneLake 보안을 지원하는 방법: 행 및 열 수준 정책 적용"
 author: jyseong
 tag: [ Apache Spark , Data Engineering ]

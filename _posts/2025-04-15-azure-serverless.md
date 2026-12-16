@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "생성형 AI 앱과 함께 하면 더 좋은 Azure 서버리스 아키텍처"
 author: ilkim
 tag: [Azure, Azure Serverless, Azure Functions, Generative AI]

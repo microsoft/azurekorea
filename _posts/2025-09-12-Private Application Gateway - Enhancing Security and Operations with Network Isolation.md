@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Private Application Gateway - 네트워크 격리로 보안/운영성 끌어올리기"
 author: jyseong
 tag: [ Application Gateway ]

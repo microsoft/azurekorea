@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Q&A로 알아보는 Azure OpenAI"
 author: seojiyoung
 tag: [ Azure Openai, Ptu, OpenAI, Azure Openai O1 ]

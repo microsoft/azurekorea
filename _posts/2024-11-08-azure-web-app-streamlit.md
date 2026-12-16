@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Web App에 Streamlit 배포하기"
 author: jyseong
 tag: [ Azure Web App, Streamlit ]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Landing Zone에서 DNS best practice 구현하기"
 author: jyseong
 tag: [ Azure Networking ]

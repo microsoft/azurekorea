@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "GitHub Copilot for Azure : 6가지 핵심 기능들"
 author: jyseong
 tag: [Github, Github Copilot]

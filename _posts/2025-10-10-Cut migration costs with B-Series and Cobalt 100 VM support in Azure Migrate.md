@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Migrate에서 B-시리즈와 Cobalt 100 VM 지원으로 마이그레이션 비용 절감하기"
 author: jyseong
 tag: [ Azure Migrate, Azure Virtual Machine ]

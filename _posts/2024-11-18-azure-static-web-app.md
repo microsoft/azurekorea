@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Static Web Apps에서 파일 구성하기"
 author: jyseong
 tag: [ Azure, Azure Static Web Apps ]

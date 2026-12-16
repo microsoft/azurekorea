@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure API Management를 사용한 Azure OpenAI 서비스 부하 분산"
 author: taeyok
 tag: [APIM, Azure OpenAI]

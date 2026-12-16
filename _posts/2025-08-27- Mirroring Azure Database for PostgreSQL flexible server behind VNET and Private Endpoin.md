@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "VNET 및 프라이빗 엔드포인트 뒤에 배치된 Azure Database for PostgreSQL Flexible Server 미러링"
 author: jyseong
 tag: [ Azure Database for PostgreSQL , Mirroring ]

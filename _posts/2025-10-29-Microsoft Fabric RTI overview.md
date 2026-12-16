@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Microsoft Fabric Real-Time Intelligence(RTI) 개요"
 author: jyseong
 tag: [ Microsoft Fabric ]

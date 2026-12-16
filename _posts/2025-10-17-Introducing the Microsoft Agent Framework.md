@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Microsoft Agent Framework 소개"
 author: jyseong
 tag: [ Microsoft Agent Framework ]

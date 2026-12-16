@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-16T02:17:30.584Z",
+  "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+  "timeZone": "Asia/Seoul",
+  "items": [
+    {
+      "title": "Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal",
+      "summary": "Use the *replication_lag_seconds* metric in Azure Monitor to determine the length of time a secondary lags behind the primary database.Learn more.",
+      "link": "https://azure.microsoft.com/updates?id=583252",
+      "date": "2026-12-15T19:03:39.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "1f93f3f37532cd811d286fba4a98f9eb25bc67cd68dc9edcf35ef7cfdffcdba3",
+      "titleKo": "일반 제공: Azure 포털에서 Azure SQL Database 지리적 복제본의 동기화 지연 측정",
+      "summaryKo": "Azure Monitor에서 *replication_lag_seconds* 지표를 사용하여 보조 데이터베이스가 기본 데이터베이스보다 얼마나 뒤처지는지 확인합니다. 자세히 알아보기.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2",
+      "summary": "Azure Database for PostgreSQL now offers storage autogrow for Premium SSD v2, helping you accommodate growing data volumes without manually resizing storage or interrupting your workload. Unlike Premium SSD, which doubles storage capacity with each automa",
+      "link": "https://azure.microsoft.com/updates?id=580100",
+      "date": "2026-12-14T18:39:50.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "b969376cf8626875fe4f8715a19b90b305258c3229fdfb62bd534e91f4ef6c13",
+      "titleKo": "일반 제공: Premium SSD v2용 Azure Database for PostgreSQL 스토리지 자동 확장",
+      "summaryKo": "Azure Database for PostgreSQL은 이제 Premium SSD v2에 대한 스토리지 자동 확장을 제공하므로 수동으로 스토리지 크기를 조정하거나 워크로드를 중단하지 않고도 증가하는 데이터 볼륨을 수용할 수 있습니다. 자동화마다 스토리지 용량을 두 배로 늘리는 프리미엄 SSD와는 달리,",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL",
+      "summary": "We’re excited to announce PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL Flexible Server: azure_ai, pg_diskann, Apache AGE, and pgvector. Together, these extensions help you connect to AI models, generate and work with e",
+      "link": "https://azure.microsoft.com/updates?id=582477",
+      "date": "2026-12-09T18:13:23.000Z",
+      "status": "In preview",
+      "category": "Databases",
+      "sourceHash": "2be4e129c245b4cc885992cd519b14f83e557ea4973c8a7ed55c3ea443eb8b1e",
+      "titleKo": "퍼블릭 프리뷰: Azure Database for PostgreSQL의 AI 확장 스택에 대한 PostgreSQL 19 지원",
+      "summaryKo": "Azure Database for PostgreSQL Flexible Server의 AI 확장 스택(azure_ai, pg_diskann, Apache AGE, pgvector)에 대한 PostgreSQL 19 지원을 발표하게 되어 기쁩니다. 이러한 확장 기능을 함께 사용하면 AI 모델에 연결하고, e를 생성하고, e를 사용하여 작업할 수 있습니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    }
+  ]
+}

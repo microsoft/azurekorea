@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "기존 Azure 환경과 RISE with SAP(PCE)"
 author: yorha
 tag: [ SAP ]

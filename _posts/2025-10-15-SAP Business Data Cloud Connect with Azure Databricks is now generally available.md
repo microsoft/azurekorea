@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "SAP Business Data Cloud와 Azure Databricks 연결 기능, 이제 정식 지원(GA)"
 author: jyseong
 tag: [ azure, azure databricks ]

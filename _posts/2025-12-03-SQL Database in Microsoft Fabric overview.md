@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Microsoft Fabric의 SQL Database: 통합 데이터 플랫폼의 새로운 기준개요"
 author: jyseong
 tag: [ Microsoft Fabric ]

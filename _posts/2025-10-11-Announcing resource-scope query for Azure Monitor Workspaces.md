@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Monitor 작업 영역을 위한 리소스 범위 쿼리"
 author: jyseong
 tag: [ application insights, azure managed grafana, azure monitor, azure monitor managed service for prometheus, opentelemetry, updates ]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Argo CD 설치하기"
 author: jyseong
 tag: [ Azure, Argo CD ]
