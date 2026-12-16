@@ -1,5 +1,11 @@
 # 블로그 포스팅 가이드
 
+## 새 블로그 미리보기
+
+Node.js 22 이상에서 `npm ci`를 한 번 실행한 뒤 `npm run dev`를 실행하세요. 기본 주소는 `http://localhost:8080/azurekorea/`입니다. 글과 이미지는 기존 위치에서 편집합니다. `npm run build`는 `_preview/`에 정적 HTML을 생성하고, `npm test`는 글 주소, 표, Mermaid, GA4 설정을 검사합니다.
+
+새 빌드는 검토용입니다. 전환 전까지 기존 GitHub Pages 배포와 Codespaces 설정은 아래의 Jekyll 방식을 유지합니다.
+
 ## 레포지토리 복제
 
 1. 브라우저에서 [https://github.com/microsoft/azurekorea](https://github.com/microsoft/azurekorea)에 접속한 뒤, **회사 계정(alias@microsoft.com)**으로 GitHub에 로그인합니다.
