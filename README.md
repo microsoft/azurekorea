@@ -6,6 +6,20 @@ Node.js 22 이상에서 `npm ci`를 한 번 실행한 뒤 `npm run dev`를 실�
 
 새 빌드는 검토용입니다. 전환 전까지 기존 GitHub Pages 배포와 Codespaces 설정은 아래의 Jekyll 방식을 유지합니다.
 
+## 신규 기능 업데이트 자동 수집
+
+공식 Azure RSS의 최신 6개 항목을 GitHub Actions로 매일 한국 시간 오전 6시(UTC 21시)에 수집합니다. 제목과 요약은 MyMemory로 자동 번역하며, 이미 번역한 항목은 재사용합니다. 공개 RSS 텍스트만 외부 번역 서비스로 전송하며 API 키는 필요하지 않습니다. 번역 제공사의 한도가 적용되며, 선택적으로 저장소 변수 `MYMEMORY_EMAIL`을 설정할 수 있습니다.
+
+데이터는 `microsoft/azurekorea`의 `azure-updates` 브랜치 아래 `updates/` 폴더에 커밋됩니다.
+
+- `latest.json`: 화면에 표시할 한국어 최신 목록
+- `all.json`: 원문·번역을 포함한 링크별 누적 목록
+- `daily/YYYY-MM-DD.json`: 한국 시간 수집 날짜별 스냅샷. 같은 날짜에 재실행하면 해당 날짜 파일을 갱신합니다.
+
+수집 실패 시 기존 파일을 보존합니다. 번역 실패 항목은 일별 파일에 미번역 상태로 저장해 재시도하며, 기존 한국어 게시 데이터는 유지합니다. 수집 후 Pages 워크플로를 명시적으로 실행하므로 봇 커밋이 다른 워크플로를 자동으로 촉발하지 않는 GitHub 제한에도 갱신됩니다.
+
+예약 실행은 워크플로가 기본 브랜치 `main`에 병합된 후 활성화됩니다. `main`의 필수 PR 승인 정책은 우회하지 않습니다. Actions의 **Collect Azure updates**에서 수동 실행할 수 있으며, 로컬에서는 `npm run updates:sync`를 사용합니다. Pages 빌드는 데이터 브랜치의 최신 목록을 불러오고, 아직 데이터 브랜치가 없으면 코드에 포함된 초기 데이터를 사용합니다.
+
 ## 레포지토리 복제
 
 1. 브라우저에서 [https://github.com/microsoft/azurekorea](https://github.com/microsoft/azurekorea)에 접속한 뒤, **회사 계정(alias@microsoft.com)**으로 GitHub에 로그인합니다.

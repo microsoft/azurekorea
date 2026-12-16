@@ -5,13 +5,17 @@
   "scripts": {
     "build": "eleventy",
     "dev": "eleventy --serve",
-    "test": "node --test"
+    "test": "node --test",
+    "updates:sync": "node scripts/update-feed.mjs"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
     "js-yaml": "^4.1.1",
     "markdown-it": "^14.1.1",
-    "parse5": "^7.3.0"
+    "parse5": "^7.3.0",
+    "fast-xml-parser": "5.12.1"
   }
 }

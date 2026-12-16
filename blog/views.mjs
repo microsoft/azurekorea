@@ -122,3 +122,17 @@ export function card(blog, post) {
     <div class="card-body">${tagLinks(blog, post.categories, 'categories')}<h3><a href="${blog.baseurl}${post.url}">${escape(post.title)}</a></h3>
     <p>${escape(post.summary)}</p>${postMeta(blog, post)}</div></article>`;
 }
+
+export function updatesSection(snapshot = { items: [] }) {
+  const statuses = { Launched: '정식 출시', 'In preview': '미리보기', 'In development': '개발 중', Retirements: '지원 종료' };
+  const categories = { Databases: '데이터베이스', Compute: '컴퓨팅', Networking: '네트워크', 'AI + machine learning': 'AI·머신러닝', 'Regions & Datacenters': '리전·데이터센터', DevOps: '개발·운영', Storage: '스토리지' };
+  const items = snapshot.items.filter(item => item.translated && /^https:\/\/(?:azure\.microsoft\.com|learn\.microsoft\.com|www\.microsoft\.com)\//.test(item.link) && Number.isFinite(Date.parse(item.date))).slice(0, 6);
+  const checkedAt = snapshot.generatedAt && Number.isFinite(Date.parse(snapshot.generatedAt)) ? new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(new Date(snapshot.generatedAt)) : '';
+  return `<section class="feature-updates" aria-labelledby="feature-updates"><div class="section-heading"><h2 id="feature-updates">신규 기능 업데이트</h2><a href="https://azure.microsoft.com/updates/" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">Azure 업데이트 &nearr;</a></div>
+    ${checkedAt ? `<p class="updates-checked">마지막 수집 <time datetime="${escape(snapshot.generatedAt)}">${escape(checkedAt)} KST</time></p>` : ''}
+    <div class="updates-list">${items.map(item => `<article class="update-item"><div class="update-meta"><time datetime="${escape(item.date)}">${escape(item.date.slice(0, 10).replaceAll('-', '.'))}</time>${item.status ? `<span class="update-status${item.status === 'In preview' ? ' preview' : ''}">${escape(statuses[item.status] ?? item.status)}</span>` : ''}</div>
+      <div class="update-body"><span class="update-category">${escape(categories[item.category] ?? item.category)}</span><h3><a href="${escape(item.link)}" target="_blank" rel="noopener noreferrer" title="원문을 새 탭에서 열기">${escape(item.titleKo.replace(/^(?:일반 제공|정식 출시|공개 미리 보기|공개 미리보기|퍼블릭 프리뷰|공개 프리뷰)\s*[:：]\s*/, ''))}<span class="update-arrow" aria-hidden="true">&nearr;</span></a></h3><p>${escape(item.summaryKo)}</p></div></article>`).join('') || '<p class="empty-results">수집된 한국어 업데이트가 아직 없습니다.</p>'}</div>
+    <p class="updates-note">자동 번역 · 정확한 내용은 원문을 확인하세요. <a href="https://mymemory.translated.net/">MyMemory</a> · <a href="https://github.com/microsoft/azurekorea/tree/azure-updates/updates/daily">일별 수집 기록</a></p></section>`;
+}

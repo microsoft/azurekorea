@@ -1,4 +1,4 @@
-import { card, escape, layout } from './views.mjs';
+import { card, escape, layout, updatesSection } from './views.mjs';
 
 const pageSize = 6;
 const categories = ['Solution', 'Trend', 'Update'];
@@ -19,7 +19,7 @@ export default class {
       permalink: ({ listing }) => `${listing.url.slice(1)}index.html` };
   }
 
-  render({ blog, blogContent: { posts }, listing, production }) {
+  render({ blog, blogContent: { posts }, featureUpdates, listing, production }) {
     const { category, number, items, count, link, url } = listing;
     const home = !category && number === 1;
     const title = category ?? (home ? blog.name : `최신 글 ${number}페이지`);
@@ -33,6 +33,6 @@ export default class {
       ${home ? `<section class="featured" aria-labelledby="featured"><div class="section-heading"><h2 id="featured">추천 글</h2></div><div class="featured-grid">${picks.map(post => card(blog, post)).join('')}</div></section>` : ''}
       <section aria-labelledby="latest"><div class="section-heading"><h2 id="latest">${category ? `${category} 글` : '최신 글'}</h2>${number > 1 ? `<span>${number} / ${count}</span>` : ''}</div>
       <div class="post-list">${items.map(post => card(blog, post)).join('') || '<p>게시된 글이 없습니다.</p>'}</div></section>
-      ${count > 1 ? `<nav class="pagination" aria-label="페이지 이동">${number > 1 ? `<a href="${blog.baseurl}${link(number - 1)}" aria-label="이전 페이지">&larr;</a>` : ''}${pages.map((page, index) => `${index && page - pages[index - 1] > 1 ? '<span>…</span>' : ''}<a href="${blog.baseurl}${link(page)}"${page === number ? ' aria-current="page"' : ''}>${page}</a>`).join('')}${number < count ? `<a href="${blog.baseurl}${link(number + 1)}" aria-label="다음 페이지">&rarr;</a>` : ''}</nav>` : ''}`);
+      ${count > 1 ? `<nav class="pagination" aria-label="페이지 이동">${number > 1 ? `<a href="${blog.baseurl}${link(number - 1)}" aria-label="이전 페이지">&larr;</a>` : ''}${pages.map((page, index) => `${index && page - pages[index - 1] > 1 ? '<span>…</span>' : ''}<a href="${blog.baseurl}${link(page)}"${page === number ? ' aria-current="page"' : ''}>${page}</a>`).join('')}${number < count ? `<a href="${blog.baseurl}${link(number + 1)}" aria-label="다음 페이지">&rarr;</a>` : ''}</nav>` : ''}${!category ? updatesSection(featureUpdates) : ''}`);
   }
 }

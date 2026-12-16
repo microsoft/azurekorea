@@ -75,3 +75,21 @@ a[aria-current=page],.category-nav a:hover,.pagination a:hover{background:var(--
 .entry-list{padding-left:20px}.entry-list li{margin-block:6px}
 @media(max-width:720px){.shell{width:calc(100% - 32px)}.featured-grid{grid-template-columns:1fr}.featured-grid .post-card{display:grid;grid-template-columns:min(32%,124px) minmax(0,1fr);align-items:center}.featured-grid .post-card:not(:has(.post-image)){grid-template-columns:1fr}.featured-grid .post-image{height:100%;aspect-ratio:auto}.featured-grid .card-body{padding:10px}.post-list .post-card{gap:12px}.post-list .post-image{flex-basis:28%}h1,.article-header h1{font-size:30px}.card-body h3{font-size:17px}.site-header nav{gap:12px}}
 @media(max-width:720px){.page-heading{padding-top:23px}.featured-grid{gap:8px}.featured-grid .post-image{height:100%;max-height:130px}.featured-grid .card-body>p{display:none}.featured-grid .tags{display:none}.featured-grid .post-meta{font-size:12px}}
+.feature-updates{margin:42px 0;padding-top:26px;border-top:1px solid var(--border)}
+.feature-updates .section-heading{align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.feature-updates .section-heading>a{font-size:13px;text-decoration:none}
+.updates-checked{margin:0 0 18px;color:var(--muted);font-size:12px}
+.updates-list{border-top:1px solid var(--border)}
+.update-item{display:grid;grid-template-columns:124px minmax(0,1fr);gap:24px;padding:21px 0;border-bottom:1px solid var(--border)}
+.update-meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:2px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.update-status{padding:1px 6px;border-radius:3px;background:#edf5ee;color:#285d3b;font-size:11px}
+.update-status.preview{background:#fff5d9;color:#77520a}
+.update-body{min-width:0}
+.update-category{display:block;color:var(--blue);font-size:12px;font-weight:600;margin-bottom:4px}
+.update-item h3{margin:0 0 7px;font-size:17px;line-height:1.5;word-break:keep-all}
+.update-item h3 a{color:var(--ink);text-decoration:none}
+.update-item h3 a:hover{color:var(--blue);text-decoration:underline}
+.update-arrow{display:inline-block;margin-left:8px;color:var(--blue);font-size:15px}
+.update-body>p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.updates-note{margin:14px 0 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:720px){.feature-updates{margin-top:32px}.update-item{grid-template-columns:minmax(0,1fr);gap:9px;padding:18px 0}.update-meta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.update-item h3{font-size:16px}.update-body>p{font-size:13px}}

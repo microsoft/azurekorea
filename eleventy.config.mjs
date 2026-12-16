@@ -9,6 +9,13 @@ const markdown = new MarkdownIt({ html: true, linkify: true });
 export default function (eleventy) {
   const site = load(readFileSync('_config.yml', 'utf8'));
   eleventy.addGlobalData('blog', site);
+  eleventy.addGlobalData('featureUpdates', () => {
+    try { return JSON.parse(readFileSync('updates/latest.json', 'utf8')); }
+    catch (error) {
+      if (error.code === 'ENOENT') return { items: [] };
+      throw error;
+    }
+  });
   eleventy.addGlobalData('blogContent', () => {
     const posts = readdirSync('_posts').flatMap(name => {
       const match = /^(\d{4}-\d{2}-\d{2})-(.+)\.(?:md|markdown)$/i.exec(name);
@@ -44,5 +51,6 @@ export default function (eleventy) {
   eleventy.addPassthroughCopy({ 'blog/static': 'blog-assets' });
   eleventy.addWatchTarget('_posts/');
   eleventy.addWatchTarget('_config.yml');
+  eleventy.addWatchTarget('updates/');
   return { dir: { input: 'blog', output: '_preview' }, pathPrefix: site.baseurl, templateFormats: ['11ty.js'] };
 }

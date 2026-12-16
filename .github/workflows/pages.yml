@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Load latest Azure updates
+        run: node scripts/update-feed.mjs --restore
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: Build site
         run: npm run build
         env:
