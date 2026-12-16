@@ -4,7 +4,7 @@ import MarkdownIt from 'markdown-it';
 import { prepareArticle, listed } from './blog/views.mjs';
 import { listings } from './blog/listings.11ty.js';
 
-const markdown = new MarkdownIt({ html: true });
+const markdown = new MarkdownIt({ html: true, linkify: true });
 
 export default function (eleventy) {
   const site = load(readFileSync('_config.yml', 'utf8'));

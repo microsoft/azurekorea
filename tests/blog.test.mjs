@@ -27,6 +27,12 @@ test('production preview preserves blog routes, Markdown and analytics', async (
   assert.doesNotMatch(html, /\{% (?:raw|endraw) %\}/);
   assert.match(html, /blog-assets\/diagrams\.js/);
   assert.doesNotMatch(pages.get('/'), /diagrams\.js|jquery|bootstrap/i);
+  const references = readFileSync('_posts/2026-08-31-copilot-ax-transformation.md', 'utf8').split('### 참고자료')[1];
+  const referenceUrls = [...references.matchAll(/https:\/\/\S+/g)].map(match => match[0]);
+  assert.equal(referenceUrls.length, 10);
+  for (const url of referenceUrls) {
+    assert.ok(pages.get('/copilot-ax-transformation/').includes(`href="${url}"`), `Missing reference link ${url}`);
+  }
   const { google_analytics: measurementId } = load(readFileSync('_config.yml', 'utf8'));
   assert.deepEqual([...html.matchAll(/gtag\/js\?id=(G-[A-Z0-9]+)/g)].map(match => match[1]), [measurementId]);
   const sitemap = decodeURIComponent(pages.get('/sitemap.xml'));
