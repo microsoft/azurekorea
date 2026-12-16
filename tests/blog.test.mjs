@@ -10,9 +10,91 @@ import Eleventy from '@11ty/eleventy';
 import { load } from 'js-yaml';
 import { facets, filterPosts, groupFacets, groupsFor, productFacets, productsFor, tagSuggestions } from '../blog/static/catalog.js';
 import { feedUrl, parseFeed, restoreFeed, syncFeed, translateText } from '../scripts/update-feed.mjs';
-import { updatesSection } from '../blog/views.mjs';
+import { layout, updateArchivePages, updatesSection } from '../blog/views.mjs';
 
 const article = '/github-enterprise-server-runner-copilot-cli-cloud-agent/';
+
+test('blog CSS tokens match the documented Cloud Blue palette', () => {
+  const guide = readFileSync('docs/design/azure-korea-color-guide.md', 'utf8');
+  const css = readFileSync('blog/static/site.css', 'utf8');
+  const tokensByUsage = [
+    ['페이지 기본 배경', 'canvas'], ['헤더·검색창·제품별 글 카드 배경', 'paper'],
+    ['옅은 블루 배경', 'live'], ['푸터 배경', 'band'], ['제목·본문', 'ink'], ['요약·작성자·날짜', 'muted'],
+    ['주요 버튼·링크', 'blue'], ['테두리·구분선', 'border'],
+  ];
+  for (const [usage, token] of tokensByUsage) {
+    const documented = guide.split('\n').find(row => row.startsWith(`| ${usage} |`))?.match(/`(#[\da-f]{6})`/i)?.[1];
+    const actual = css.match(new RegExp(`--${token}:\\s*(#[\\da-f]{6})(?=[;}]|\\s)`, 'i'))?.[1];
+    assert.ok(documented, `Missing documented color for ${usage}`);
+    assert.equal(actual?.toLowerCase(), documented.toLowerCase(), `Palette token --${token}`);
+  }
+  assert.doesNotMatch(css, /\.article-header\{[^}]*background:/);
+  assert.match(css, /\.article-cover\{aspect-ratio:16\/9/);
+});
+
+test('site branding uses the Korean name and Microsoft symbol', () => {
+  const blog = load(readFileSync('blog/site.yml', 'utf8'));
+  assert.equal(blog.name, 'Azure 기술 블로그');
+  const html = layout({ blog, url: '/' }, '');
+  assert.match(html, /<title>Azure 기술 블로그<\/title>/);
+  assert.match(html, /rel="icon" type="image\/png" href="\/azurekorea\/blog-assets\/favicon\.png" sizes="32x32">\s*<link rel="icon" type="image\/svg\+xml" href="\/azurekorea\/blog-assets\/favicon\.svg" sizes="any">/);
+  assert.equal((html.match(/src="\/azurekorea\/blog-assets\/microsoft.svg"/g) ?? []).length, 2);
+  assert.equal((html.match(/<span>Azure 기술 블로그<\/span>/g) ?? []).length, 2);
+  const icon = readFileSync('blog/static/microsoft.svg', 'utf8');
+  const favicon = readFileSync('blog/static/favicon.svg', 'utf8');
+  const faviconPng = readFileSync('blog/static/favicon.png');
+  assert.equal(faviconPng.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.deepEqual([faviconPng.readUInt32BE(16), faviconPng.readUInt32BE(20)], [32, 32]);
+  assert.match(favicon, /viewBox="-4\.5 -4\.5 32 32"/);
+  for (const color of ['#f25022', '#7fba00', '#00a4ef', '#ffb900']) assert.ok(icon.includes(color));
+});
+
+test('footer groups blog navigation and official Microsoft resources', () => {
+  const html = layout({ blog: { name: 'Azure Tech Blog KR', description: '한국 Azure 기술 블로그', baseurl: '/azurekorea' }, url: '/' }, '');
+  const footer = html.split('<footer class="site-footer">')[1].split('</footer>')[0];
+  assert.match(footer, /aria-labelledby="footer-blog"/);
+  assert.match(footer, /aria-labelledby="footer-resources"/);
+  assert.match(footer, /href="\/azurekorea\/about"/);
+  assert.match(footer, /href="\/azurekorea\/feed.xml"/);
+  for (const url of ['https://microsoft.github.io/azure-solution-hub/', 'https://learn.microsoft.com/ko-kr/', 'https://github.com/microsoft/azurekorea']) {
+    assert.ok(footer.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`), `Missing safe external footer link ${url}`);
+  }
+});
+
+test('article toc highlights the selected heading and adapts to mobile', () => {
+  const positions = [24, 94];
+  const handlers = {};
+  const links = ['overview', 'details'].map(id => ({
+    hash: `#${id}`, attributes: new Map(),
+    setAttribute(name, value) { this.attributes.set(name, value); },
+    removeAttribute(name) { this.attributes.delete(name); },
+    getBoundingClientRect() { return { top: 0, bottom: 20 }; },
+  }));
+  const headings = positions.map((_, index) => ({ getBoundingClientRect: () => ({ top: positions[index] }) }));
+  const toc = {
+    open: true, querySelectorAll: () => links,
+    querySelector: () => ({ getBoundingClientRect: () => ({ top: 0, bottom: 300 }) }),
+    addEventListener(name, handler) { handlers[name] = handler; },
+  };
+  const compact = { matches: false, addEventListener: (_, handler) => { handlers.mode = handler; } };
+  runInNewContext(readFileSync('blog/static/article.js', 'utf8'), {
+    document: { querySelector: () => toc, getElementById: id => headings[id === 'overview' ? 0 : 1] },
+    matchMedia: () => compact, addEventListener: (name, handler) => { handlers[name] = handler; },
+    requestAnimationFrame: callback => callback(),
+  });
+  assert.equal(links[0].attributes.get('aria-current'), 'location');
+  assert.equal(links[1].attributes.has('aria-current'), false);
+  positions[0] = -100;
+  positions[1] = 24;
+  handlers.scroll();
+  assert.equal(links[1].attributes.get('aria-current'), 'location');
+  compact.matches = true;
+  handlers.mode();
+  assert.equal(toc.open, false);
+  toc.open = true;
+  handlers.click({ target: { closest: () => links[0] } });
+  assert.equal(toc.open, false);
+});
 
 test('article sharing uses canonical URLs and handles copy, cancellation and permission failures', async () => {
   const script = readFileSync('blog/static/share.js', 'utf8');
@@ -152,16 +234,55 @@ test('weekly RSS collection and translation are not capped at six items', async 
   }
 });
 
-test('Pages restores the latest data branch snapshot without erasing its bundled fallback', async () => {
+test('update archive groups older entries by month and retains safe source links', () => {
+  const now = new Date('2026-12-16T10:00:00Z');
+  const [archive] = updateArchivePages({ items: [
+    { date: '2026-11-20T10:00:00Z', titleKo: 'Previous month', translated: true, link: 'https://azure.microsoft.com/updates?id=1' },
+    { date: '2026-12-01T10:00:00Z', titleKo: 'Earlier this month', translated: true, link: 'https://azure.microsoft.com/updates?id=2' },
+    { date: '2026-11-21T10:00:00Z', titleKo: 'Untranslated item', translated: false, link: 'https://azure.microsoft.com/updates?id=3' },
+  ] }, now);
+  const html = updatesSection(archive, now, { archive: true, base: '/azurekorea' });
+  assert.equal((html.match(/class="updates-month"/g) ?? []).length, 2);
+  assert.ok(html.indexOf('Earlier this month') < html.indexOf('Previous month'));
+  assert.match(html, /Previous month/);
+  assert.match(html, /href="https:\/\/azure.microsoft.com\/updates\?id=1"/);
+  assert.match(html, /href="\/azurekorea\/#feature-updates"/);
+  assert.doesNotMatch(html, /Untranslated item/);
+  assert.doesNotMatch(html, /class="pagination"/);
+});
+
+test('update archive paginates visible entries with next, previous, and current page links', () => {
+  const now = new Date('2026-12-16T10:00:00Z');
+  const items = Array.from({ length: 25 }, (_, index) => ({
+    date: new Date(Date.UTC(2026, 10, index + 1)).toISOString(), titleKo: `Update ${index}`,
+    translated: true, link: `https://azure.microsoft.com/updates?id=${index}`,
+  }));
+  const pages = updateArchivePages({ items: [...items, { ...items.at(-1), translated: false }] }, now);
+  assert.deepEqual(pages.map(page => [page.url, page.items.length, page.total]), [
+    ['/updates/', 12, 25], ['/updates/page/2/', 12, 25], ['/updates/page/3/', 1, 25],
+  ]);
+  assert.deepEqual(pages.flatMap(page => page.items), items.reverse());
+  const render = page => updatesSection(page, now, { archive: true, base: '/azurekorea' });
+  assert.match(render(pages[0]), /href="\/azurekorea\/updates\/page\/2\/" aria-label="다음 페이지"/);
+  const second = render(pages[1]);
+  assert.match(second, /href="\/azurekorea\/updates\/" aria-label="이전 페이지"/);
+  assert.match(second, /href="\/azurekorea\/updates\/page\/2\/" aria-current="page"/);
+  assert.doesNotMatch(render(pages[2]), /aria-label="다음 페이지"/);
+  assert.equal(updateArchivePages({ items: [] }, now)[0].url, '/updates/');
+});
+
+test('Pages restores current and archived updates without erasing bundled fallbacks', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'azurekorea-restore-'));
   const snapshot = { source: feedUrl, items: [{ titleKo: '한국어 업데이트' }] };
+  const archive = { source: feedUrl, items: [...snapshot.items, { titleKo: 'Older update' }] };
   try {
     assert.equal(await restoreFeed({ directory, fetchImpl: async url => {
-      assert.match(url, /repos\/microsoft\/azurekorea\/contents\/updates\/latest\.json\?ref=azure-updates/);
-      return Response.json(snapshot);
+      assert.match(url, /repos\/microsoft\/azurekorea\/contents\/updates\/(latest|all)\.json\?ref=azure-updates/);
+      return Response.json(url.includes('/all.json?') ? archive : snapshot);
     } }), true);
     assert.equal(await restoreFeed({ directory, fetchImpl: async () => new Response('', { status: 404 }) }), false);
     assert.deepEqual(JSON.parse(await readFile(join(directory, 'latest.json'), 'utf8')), snapshot);
+    assert.deepEqual(JSON.parse(await readFile(join(directory, 'all.json'), 'utf8')), archive);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
@@ -195,6 +316,15 @@ test('production preview preserves blog routes, Markdown and analytics', async (
   const output = await build.toJSON();
   const pages = new Map(output.map(page => [page.url, page.content]));
   const search = JSON.parse(pages.get('/search-index.json'));
+  assert.ok(search.some(post => post.products.includes('GitHub Copilot') && post.tags.length));
+  assert.match(pages.get('/'), /data-search-open aria-haspopup="dialog"/);
+  assert.match(pages.get('/'), /class="header-search"/);
+  assert.doesNotMatch(pages.get('/'), /<kbd class="search-shortcut"/);
+  assert.match(pages.get('/'), /<dialog class="search-dialog"/);
+  assert.match(pages.get('/'), /<select name="group" disabled><option value="">전체 카테고리/);
+  assert.match(pages.get('/'), /data-search-tags/);
+  assert.match(pages.get('/search.html'), /<select name="product"/);
+  assert.doesNotMatch(pages.get('/search.html'), /<dialog class="search-dialog"/);
   const sourceCount = readdirSync('_posts').filter(name => /^\d{4}-\d{2}-\d{2}-.+\.(?:md|markdown)$/i.test(name)).length;
   assert.equal(search.length, sourceCount);
   const catalog = JSON.parse(pages.get('/browse-index.json'));
@@ -211,9 +341,25 @@ test('production preview preserves blog routes, Markdown and analytics', async (
   assert.match(pages.get('/'), /id="featured">추천 글/);
   const featuredHtml = pages.get('/').split('<section class="featured"')[1].split('</section>')[0];
   const featuredPosts = catalog.filter(post => post.featured);
-  assert.equal((featuredHtml.match(/class="post-card"/g) ?? []).length, featuredPosts.length);
-  assert.match(featuredHtml, /id="featured-track"/);
-  assert.match(featuredHtml, /aria-label="다음 추천 글"/);
+  assert.equal((featuredHtml.match(/class="featured-lead"/g) ?? []).length, 1);
+  assert.equal((featuredHtml.match(/class="featured-item-title"/g) ?? []).length, featuredPosts.length - 1);
+  assert.equal((featuredHtml.match(/class="featured-item-thumb"/g) ?? []).length, featuredPosts.slice(1).filter(post => post.card.includes('class="post-image"')).length);
+  if (featuredPosts.length > 1) assert.match(featuredHtml, /<ul class="featured-list" tabindex="0" aria-labelledby="featured-related-title">/);
+  assert.match(featuredHtml, /loading="eager"/);
+  assert.doesNotMatch(featuredHtml, /featured-track|featured-controls|featured-more/);
+  assert.match(pages.get('/'), /<\/section>\s*<form id="filters"/);
+  assert.match(pages.get('/'), /href="\/azurekorea\/updates\/"/);
+  assert.match(pages.get('/updates/'), /<h1 id="feature-updates">신규 기능 업데이트 아카이브<\/h1>/);
+  const contributors = pages.get('/').split('<section class="contributors"')[1]?.split('</section>')[0];
+  assert.match(contributors, /id="contributors">블로그 작성자/);
+  assert.match(contributors, /aria-controls="contributors-list" aria-expanded="false" hidden>작성자 더 보기/);
+  assert.ok(contributors.indexOf('Changju Ahn') >= 0 && contributors.indexOf('Changju Ahn') < contributors.indexOf('Boram Jeong'));
+  assert.match(contributors, /Boram Jeong/);
+  assert.match(contributors, /\/azurekorea\/assets\/images\/profiles\/annajeong\.jpg/);
+  assert.doesNotMatch(contributors, /mailto:|@microsoft\.com/i);
+  assert.ok(pages.get('/').indexOf('id="feature-updates"') < pages.get('/').indexOf('id="contributors"'));
+  assert.doesNotMatch(pages.get('/page/2/'), /id="contributors"/);
+  assert.doesNotMatch(pages.get('/page/2/'), /id="featured"/);
   assert.match(featuredHtml, /llm-pii-masking-and-azure-guardrails/);
   assert.doesNotMatch(featuredHtml, /github-copilot-usage-records-streaming/);
   assert.match(featuredPosts[0].card, /llm-pii-masking-and-azure-guardrails/);
@@ -224,6 +370,19 @@ test('production preview preserves blog routes, Markdown and analytics', async (
     assert.ok(pages.has(route), `Missing route ${route}`);
   }
   const html = pages.get(article);
+  const readingPage = pages.get('/llm-pii-masking-and-azure-guardrails/');
+  assert.match(readingPage, /aria-label="이 글의 목차"/);
+  assert.match(readingPage, /data-level="2"/);
+  assert.doesNotMatch(readingPage.split('aria-label="이 글의 목차"')[1].split('</nav>')[0], /data-level="3"/);
+  assert.ok(readingPage.includes(`href="#${encodeURIComponent('요약')}"`));
+  assert.match(readingPage, /<h2 id="요약">/);
+  assert.match(readingPage, /class="article-main"/);
+  assert.match(readingPage, /aria-label="글 링크 복사"/);
+  assert.match(readingPage, /class="article-cover"/);
+  assert.match(readingPage, /class="article-sidebar"/);
+  assert.match(readingPage, /data-article-toc open/);
+  assert.match(readingPage, /blog-assets\/article\.js/);
+  assert.doesNotMatch(pages.get('/'), /blog-assets\/article\.js/);
   assert.match(html, /aria-label="글 공유"/);
   assert.match(html, /data-share/);
   assert.match(html, /data-copy-link/);

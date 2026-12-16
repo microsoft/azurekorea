@@ -1,22 +1,26 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { load } from 'js-yaml';
 import MarkdownIt from 'markdown-it';
-import { prepareArticle, listed } from './blog/views.mjs';
+import { prepareArticle, listed, updateArchivePages } from './blog/views.mjs';
 import { listings } from './blog/listings.11ty.js';
 import { productsFor } from './blog/static/catalog.js';
 
 const markdown = new MarkdownIt({ html: true, linkify: true });
 
+function updateSnapshot(name, fallback) {
+  try { return JSON.parse(readFileSync(`updates/${name}.json`, 'utf8')); }
+  catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return fallback();
+  }
+}
+
 export default function (eleventy) {
   const site = load(readFileSync('blog/site.yml', 'utf8'));
   eleventy.addGlobalData('blog', site);
-  eleventy.addGlobalData('featureUpdates', () => {
-    try { return JSON.parse(readFileSync('updates/latest.json', 'utf8')); }
-    catch (error) {
-      if (error.code === 'ENOENT') return { items: [] };
-      throw error;
-    }
-  });
+  const latestUpdates = () => updateSnapshot('latest', () => ({ items: [] }));
+  eleventy.addGlobalData('featureUpdates', latestUpdates);
+  eleventy.addGlobalData('featureArchivePages', () => updateArchivePages(updateSnapshot('all', latestUpdates)));
   eleventy.addGlobalData('blogContent', () => {
     const posts = readdirSync('_posts').flatMap(name => {
       const match = /^(\d{4}-\d{2}-\d{2})-(.+)\.(?:md|markdown)$/i.exec(name);

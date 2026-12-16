@@ -84,19 +84,26 @@ export async function restoreFeed({ directory = resolve('updates'), repository =
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('Invalid GitHub repository');
   const headers = { Accept: 'application/vnd.github.raw+json', 'User-Agent': 'azurekorea-updates/1.0' };
   if (token) headers.Authorization = `Bearer ${token}`;
-  const response = await fetchImpl(`https://api.github.com/repos/${repository}/contents/updates/latest.json?ref=azure-updates`, {
-    headers, signal: AbortSignal.timeout(30_000),
-  });
-  if (response.status === 404) {
+  const snapshots = await Promise.all(['latest.json', 'all.json'].map(async name => {
+    const response = await fetchImpl(`https://api.github.com/repos/${repository}/contents/updates/${name}?ref=azure-updates`, {
+      headers, signal: AbortSignal.timeout(30_000),
+    });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`Updates snapshot ${name} HTTP ${response.status}`);
+    const snapshot = await response.json();
+    if (snapshot.source !== feedUrl || !Array.isArray(snapshot.items)) throw new Error(`Invalid collected snapshot: ${name}`);
+    return { name, snapshot };
+  }));
+  const available = snapshots.filter(Boolean);
+  if (!available.length) {
     console.log('No collected snapshot yet; keeping the bundled updates.');
     return false;
   }
-  if (!response.ok) throw new Error(`Updates snapshot HTTP ${response.status}`);
-  const snapshot = await response.json();
-  if (snapshot.source !== feedUrl || !Array.isArray(snapshot.items)) throw new Error('Invalid collected snapshot');
   await mkdir(directory, { recursive: true });
-  await saveSnapshot(join(directory, 'latest.json'), snapshot);
-  console.log(`Loaded ${snapshot.items.length} updates from ${repository}:azure-updates`);
+  for (const { name, snapshot } of available) {
+    await saveSnapshot(join(directory, name), snapshot);
+    console.log(`Loaded ${snapshot.items.length} updates into ${name} from ${repository}:azure-updates`);
+  }
   return true;
 }
 

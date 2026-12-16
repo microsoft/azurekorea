@@ -148,39 +148,24 @@ addEventListener('popstate', () => {
 });
 if (location.search) render(selection());
 
-const track = document.querySelector('#featured-track');
-const controls = document.querySelector('.featured-controls');
-const previous = controls.querySelector('.featured-prev');
-const next = controls.querySelector('.featured-next');
-const position = controls.querySelector('.featured-position');
-
-function updateCarousel() {
-  const cards = [...track.children];
-  if (!cards.length) return;
-  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-  const step = cards[0].getBoundingClientRect().width + gap;
-  const visible = Math.max(1, Math.round((track.clientWidth + gap) / step));
-  const first = Math.min(Math.round(track.scrollLeft / step), Math.max(0, cards.length - visible));
-  const last = Math.min(first + visible, cards.length);
-  position.textContent = `${visible > 1 ? `${first + 1}-` : ''}${last} / ${cards.length}`;
-  previous.disabled = track.scrollLeft <= 1;
-  next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
-  controls.hidden = track.scrollWidth <= track.clientWidth + 1;
+const featuredList = document.querySelector('.featured-list');
+if (featuredList) {
+  let scrollTimer;
+  featuredList.addEventListener('scroll', () => {
+    featuredList.classList.add('is-scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => featuredList.classList.remove('is-scrolling'), 700);
+  }, { passive: true });
 }
 
-function moveCarousel(direction) {
-  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-  track.scrollBy({ left: direction * (track.clientWidth + gap), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+const contributorsToggle = document.querySelector('.contributors-toggle');
+if (contributorsToggle) {
+  const contributors = contributorsToggle.closest('.contributors');
+  contributors.dataset.collapsible = '';
+  contributorsToggle.hidden = false;
+  contributorsToggle.addEventListener('click', () => {
+    const expanded = contributors.toggleAttribute('data-expanded');
+    contributorsToggle.setAttribute('aria-expanded', String(expanded));
+    contributorsToggle.textContent = expanded ? '작성자 접기' : '작성자 더 보기';
+  });
 }
-
-previous.addEventListener('click', () => moveCarousel(-1));
-next.addEventListener('click', () => moveCarousel(1));
-track.addEventListener('scroll', updateCarousel, { passive: true });
-track.addEventListener('keydown', event => {
-  if (event.target !== track || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-  event.preventDefault();
-  if (event.key === 'Home' || event.key === 'End') track.scrollTo({ left: event.key === 'Home' ? 0 : track.scrollWidth });
-  else moveCarousel(event.key === 'ArrowLeft' ? -1 : 1);
-});
-new ResizeObserver(updateCarousel).observe(track);
-updateCarousel();
