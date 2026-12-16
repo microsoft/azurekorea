@@ -124,6 +124,7 @@ export function layout({ blog, production, title, url, description, image, artic
   <link rel="icon" type="image/png" href="${base}/blog-assets/favicon.png" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="${base}/blog-assets/favicon.svg" sizes="any"><link rel="alternate" type="application/rss+xml" href="${base}/feed.xml" title="${name}">
   <link rel="stylesheet" href="${blogAsset(blog, 'site.css', production)}">
+  ${production ? `<script type="importmap">${JSON.stringify({ imports: { [`${base}/blog-assets/catalog.js`]: blogAsset(blog, 'catalog.js', true) } })}</script>` : ''}
   <script type="module" src="${blogAsset(blog, 'header.js', production)}"></script>
   ${tracking}
   ${diagrams ? `<script type="module" src="${blogAsset(blog, 'diagrams.js', production)}"></script>` : ''}

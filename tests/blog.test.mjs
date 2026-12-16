@@ -38,6 +38,7 @@ test('site branding uses the Korean name and Microsoft symbol', () => {
   assert.equal(blog.name, 'Azure 기술 블로그');
   const html = layout({ blog, url: '/' }, '');
   assert.match(html, /<title>Azure 기술 블로그<\/title>/);
+  assert.doesNotMatch(html, /type="importmap"/);
   assert.match(html, /rel="icon" type="image\/png" href="\/azurekorea\/blog-assets\/favicon\.png" sizes="32x32">\s*<link rel="icon" type="image\/svg\+xml" href="\/azurekorea\/blog-assets\/favicon\.svg" sizes="any">/);
   assert.equal((html.match(/src="\/azurekorea\/blog-assets\/microsoft.svg"/g) ?? []).length, 2);
   assert.equal((html.match(/<span>Azure 기술 블로그<\/span>/g) ?? []).length, 2);
@@ -343,6 +344,16 @@ test('production preview preserves blog routes, Markdown and analytics', async (
   for (const asset of ['site.css', 'browse.js', 'header.js', 'search.js']) {
     const version = createHash('sha256').update(readFileSync(`blog/static/${asset}`)).digest('hex').slice(0, 12);
     assert.ok(pages.get('/').includes(`"/azurekorea/blog-assets/${asset}?v=${version}"`), `Production homepage must version ${asset}`);
+  }
+  const catalogVersion = createHash('sha256').update(readFileSync('blog/static/catalog.js')).digest('hex').slice(0, 12);
+  for (const page of [pages.get('/'), pages.get('/search.html')]) {
+    const importMap = JSON.parse(page.match(/<script type="importmap">([^<]+)<\/script>/)[1]);
+    assert.ok(page.indexOf('type="importmap"') < page.indexOf('type="module"'));
+    for (const asset of ['browse.js', 'search.js']) {
+      assert.match(readFileSync(`blog/static/${asset}`, 'utf8'), /from '\.\/catalog\.js'/);
+      const dependency = new URL('./catalog.js', `https://example.com/azurekorea/blog-assets/${asset}?v=entry`).pathname;
+      assert.equal(importMap.imports[dependency], `/azurekorea/blog-assets/catalog.js?v=${catalogVersion}`);
+    }
   }
   const featuredHtml = pages.get('/').split('<section class="featured"')[1].split('</section>')[0];
   const featuredPosts = catalog.filter(post => post.featured);
