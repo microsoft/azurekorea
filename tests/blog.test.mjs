@@ -118,7 +118,7 @@ test('update section displays escaped Korean text and official source links', ()
   assert.doesNotMatch(html, /class="update-source"/);
   assert.match(html, /&lt;script&gt;새 기능&lt;\/script&gt;/);
   assert.match(html, /href="https:\/\/azure.microsoft.com\/updates\?id=1"/);
-  assert.doesNotMatch(html, /javascript:|<script>/);
+  assert.doesNotMatch(html, /javascript:|<script>/i);
 });
 
 test('updates show all items from the past week without a count limit', () => {
