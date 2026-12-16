@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { absoluteImage, escape, layout, postMeta, tagLinks } from './views.mjs';
+import { absoluteImage, blogAsset, escape, layout, postMeta, tagLinks } from './views.mjs';
 
 const shareIcon = readFileSync(new URL('../node_modules/lucide-static/icons/share-2.svg', import.meta.url), 'utf8').replace('<svg', '<svg aria-hidden="true"');
 const copyIcon = readFileSync(new URL('../node_modules/lucide-static/icons/copy.svg', import.meta.url), 'utf8').replace('<svg', '<svg aria-hidden="true"');
@@ -47,6 +47,6 @@ export default class {
         <nav class="neighbors" aria-label="인접한 글">${neighbors.map(([neighbor, label]) => neighbor ?
           `<a href="${blog.baseurl}${neighbor.url}"><small>${label}</small>${escape(neighbor.title)}</a>` : '').join('')}</nav>
         </div></div>
-      </article><script type="module" src="${blog.baseurl}/blog-assets/share.js"></script>${hasToc ? `<script type="module" src="${blog.baseurl}/blog-assets/article.js"></script>` : ''}`);
+      </article><script type="module" src="${blogAsset(blog, 'share.js', production)}"></script>${hasToc ? `<script type="module" src="${blogAsset(blog, 'article.js', production)}"></script>` : ''}`);
   }
 }

@@ -1,4 +1,4 @@
-import { absoluteImage, card, escape, layout, tagLinks, updatesSection } from './views.mjs';
+import { absoluteImage, blogAsset, card, escape, layout, tagLinks, updatesSection } from './views.mjs';
 import { groupFacets, productFacets, tagSuggestions } from './static/catalog.js';
 
 const pageSize = 6;
@@ -95,6 +95,6 @@ export default class {
       </div>
       ${!category ? updatesSection(featureUpdates, undefined, { base: blog.baseurl }) : ''}
       ${home ? contributorsSection(blog, posts) : ''}
-      <script type="module" src="${blog.baseurl}/blog-assets/browse.js"></script>`);
+      <script type="module" src="${blogAsset(blog, 'browse.js', production)}"></script>`);
   }
 }

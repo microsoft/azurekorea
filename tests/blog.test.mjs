@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
@@ -339,6 +340,10 @@ test('production preview preserves blog routes, Markdown and analytics', async (
   assert.ok(pages.get('/').indexOf('id="filters"') < pages.get('/').indexOf('id="latest"'));
   assert.ok(pages.get('/').indexOf('id="latest"') < pages.get('/').indexOf('id="feature-updates"'));
   assert.match(pages.get('/'), /id="featured">추천 글/);
+  for (const asset of ['site.css', 'browse.js', 'header.js', 'search.js']) {
+    const version = createHash('sha256').update(readFileSync(`blog/static/${asset}`)).digest('hex').slice(0, 12);
+    assert.ok(pages.get('/').includes(`"/azurekorea/blog-assets/${asset}?v=${version}"`), `Production homepage must version ${asset}`);
+  }
   const featuredHtml = pages.get('/').split('<section class="featured"')[1].split('</section>')[0];
   const featuredPosts = catalog.filter(post => post.featured);
   assert.equal((featuredHtml.match(/class="featured-lead"/g) ?? []).length, 1);

@@ -1,6 +1,9 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { parseFragment, serialize, defaultTreeAdapter as tree } from 'parse5';
 
 const siteOrigin = 'https://microsoft.github.io';
+const assetVersions = new Map();
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 export const escape = (value = '') => String(value ?? '').replace(/[&<>"']/g, character => escapes[character]);
@@ -8,6 +11,16 @@ export const listed = value => [...new Set((Array.isArray(value) ? value : value
 export const anchor = value => String(value).trim().replace(/\s+/g, '-');
 export const absoluteImage = (blog, image) => !image ? '' : /^https?:\/\//i.test(image) ? image : `${blog.baseurl}/${String(image).replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')}`;
 export const canonical = (blog, url) => `${siteOrigin}${blog.baseurl}${url}`;
+
+export function blogAsset(blog, name, production) {
+  const url = `${blog.baseurl}/blog-assets/${name}`;
+  if (!production) return url;
+  if (!assetVersions.has(name)) {
+    const content = readFileSync(new URL(`./static/${name}`, import.meta.url));
+    assetVersions.set(name, createHash('sha256').update(content).digest('hex').slice(0, 12));
+  }
+  return `${url}?v=${assetVersions.get(name)}`;
+}
 
 function text(node) {
   return node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
@@ -110,10 +123,10 @@ export function layout({ blog, production, title, url, description, image, artic
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="${base}/blog-assets/favicon.png" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="${base}/blog-assets/favicon.svg" sizes="any"><link rel="alternate" type="application/rss+xml" href="${base}/feed.xml" title="${name}">
-  <link rel="stylesheet" href="${base}/blog-assets/site.css">
-  <script type="module" src="${base}/blog-assets/header.js"></script>
+  <link rel="stylesheet" href="${blogAsset(blog, 'site.css', production)}">
+  <script type="module" src="${blogAsset(blog, 'header.js', production)}"></script>
   ${tracking}
-  ${diagrams ? `<script type="module" src="${base}/blog-assets/diagrams.js"></script>` : ''}
+  ${diagrams ? `<script type="module" src="${blogAsset(blog, 'diagrams.js', production)}"></script>` : ''}
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -131,7 +144,7 @@ export function layout({ blog, production, title, url, description, image, artic
     <header class="search-dialog-header"><h2 id="search-dialog-title">블로그 검색</h2><form method="dialog"><button type="submit" class="search-close" aria-label="검색 닫기" title="검색 닫기">&times;</button></form></header>
     ${searchPanel(base, true)}
   </div></dialog>` : ''}
-  <script type="module" src="${base}/blog-assets/search.js"></script>
+  <script type="module" src="${blogAsset(blog, 'search.js', production)}"></script>
 </body>
 </html>`;
 }
