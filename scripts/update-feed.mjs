@@ -113,7 +113,7 @@ export async function syncFeed({ directory = resolve(process.env.UPDATES_DIR ?? 
   for (const item of incoming) {
     const cached = known.get(item.link);
     if (cached?.translated && cached.sourceHash === item.sourceHash) {
-      items.push(cached);
+      items.push({ ...item, titleKo: cached.titleKo, summaryKo: cached.summaryKo, translated: true, translatedBy: cached.translatedBy });
       continue;
     }
     try {
