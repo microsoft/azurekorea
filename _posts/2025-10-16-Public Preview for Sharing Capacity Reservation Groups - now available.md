@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "용량 예약 그룹 공유 기능 미리보기(공개) – 바로 이용 가능"
 author: jyseong
 tag: [ Capacity Reservation Groups ]

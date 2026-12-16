@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "[GA] Azure API Management의 Workspaces 기능"
 author: taeyok
 tag: [API Management, APIM Workspace]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "NCC와 프라이빗 엔드포인트를 활용한 Databricks 워크스페이스 간 안전한 Delta 공유"
 author: jyseong
 tag: [ azure data bricks ]

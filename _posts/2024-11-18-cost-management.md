@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure 사용 비용 확인 하기 (Rest API)"
 author: duchoi
 tag: [Azure Cost Management, Azure Cost, REST API, FinOps]

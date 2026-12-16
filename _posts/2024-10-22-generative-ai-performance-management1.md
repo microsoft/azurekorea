@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "생성형 AI 앱 성능 관리 방법: Azure Load Testing으로 부하 테스트 하기(1/2)"
 author: ilkim
 tag: [ Azure Load Testing, Azure OpenAI ]

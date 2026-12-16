@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "[AI Search] AI Search 삭제 시 LockedSPLResourceFound 오류 발생"
 author: jyseong
 tag: [ Azure Search ]

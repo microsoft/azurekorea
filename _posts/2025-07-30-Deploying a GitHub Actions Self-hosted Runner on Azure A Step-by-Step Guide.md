@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure에 GitHub Actions Self-hosted Runner 배포하기: 단계별 가이드"
 author: jyseong
 tag: [ Azure Virtual Machines , Github ]

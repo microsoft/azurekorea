@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Kubernetes Service v1.31에서 Azure Linux 3.0 미리 보기로 출시"
 author: jyseong
 tag: [ Azure Linux, Azure Kubernetes Service ]

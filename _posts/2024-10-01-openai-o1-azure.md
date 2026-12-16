@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "OpenAI o1 : Azure에서의 새로운 추론 모델의 시작"
 author: junginlee
 tag: [ Artificial Intelligence ]

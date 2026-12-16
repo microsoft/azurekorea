@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Generally Available: SSD 저장소 계정의 Ephemeral OS 디스크 지원"
 author: jyseong
 tag: [ Azure Disk ]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "생성형 AI 앱 성능 관리 방법: 생성형 AI 앱 성능 모니터링(2/2)"
 author: ilkim
 tag: [ Azure Application Insight, Azureopenai ]

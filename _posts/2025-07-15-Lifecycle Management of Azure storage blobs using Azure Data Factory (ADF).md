@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Data Factory(ADF)를 활용한 Azure 저장소 Blob의 수명 주기 관리"
 author: jyseong
 tag: [ Azure Data Factory, Azure storage blobs, Lifecycle Management ]

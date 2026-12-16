@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "프라이빗 링크를 활용한 Databricks와 Storage Account 간의 크로스 테넌트 연결"
 author: jyseong
 tag: [ Azure Networking , Azure Private Link ]

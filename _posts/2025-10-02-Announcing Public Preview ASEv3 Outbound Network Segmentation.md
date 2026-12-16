@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "미리보기(공개) 발표: ASEv3 아웃바운드 네트워크 트래픽 분리 기능"
 author: jyseong
 tag: [ Microsoft Agent Framework ]

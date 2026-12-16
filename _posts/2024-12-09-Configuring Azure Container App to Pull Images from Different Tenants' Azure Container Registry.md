@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "다른 테넌트의 Azure Container Registry에서 이미지를 가져오도록 Azure Container App 구성하기"
 author: jyseong
 tag: [ Azure Container App, Azure Contrainer Registry ]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure 네트워크 이해하기 (2/3)"
 author: annajeong
 categories: [ Solution ]

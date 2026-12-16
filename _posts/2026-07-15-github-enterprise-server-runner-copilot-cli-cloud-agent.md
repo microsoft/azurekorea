@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "GitHub Enterprise Server에서 자율형 에이전트 구현"
 author: haewonshin
 tag: [ GitHub Enterprise Server, GitHub Actions, Self-hosted Runner, GitHub Copilot, Copilot CLI, Foundry Model]
@@ -101,7 +100,6 @@ Runner 기반 구성에서 추가로 중요한 점은 환경변수를 어디에�
 
 다음 예시는 PR 또는 수동 실행 시 self-hosted runner에서 Copilot CLI를 실행해 변경 영향 분석 결과를 생성하는 패턴입니다. 실제 GHES 버전과 Actions 설정에 따라 event, permission, secret 이름은 조정해야 합니다.
 
-{% raw %}
 ```yaml
 name: Copilot CLI Impact Analysis
 
@@ -166,7 +164,6 @@ jobs:
             change-summary.txt
             copilot-analysis.md
 ```
-{% endraw %}
 
 이 예시는 PR comment를 자동 작성하지 않고 job summary와 artifact에 결과를 남깁니다. 금융권이나 내부통제가 강한 환경에서는 모델 출력이 바로 PR에 반영되기보다, 사람이 검토한 뒤 comment나 코드 변경으로 연결하는 방식이 더 안전합니다.
 

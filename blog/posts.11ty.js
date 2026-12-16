@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { absoluteImage, escape, layout, postMeta, tagLinks } from './views.mjs';
+
+const shareIcon = readFileSync(new URL('../node_modules/lucide-static/icons/share-2.svg', import.meta.url), 'utf8').replace('<svg', '<svg aria-hidden="true"');
+const copyIcon = readFileSync(new URL('../node_modules/lucide-static/icons/copy.svg', import.meta.url), 'utf8').replace('<svg', '<svg aria-hidden="true"');
 
 export default class {
   data() {
@@ -18,10 +22,18 @@ export default class {
       <article class="article">
         <header class="article-header">
           <a class="back" href="${blog.baseurl}/">&larr; 블로그 홈</a>
-          ${tagLinks(blog, post.categories, 'categories')}
+          ${tagLinks(blog, post.products, 'products')}
           <h1>${escape(post.title)}</h1>
-          ${postMeta(blog, post, true)}
+          <div class="article-meta">${postMeta(blog, post, true)}
+            <div class="article-share" role="group" aria-label="글 공유" hidden>
+              <button type="button" data-share title="글 공유">${shareIcon}<span>공유</span></button>
+              <button type="button" data-copy-link title="글 링크 복사">${copyIcon}<span>링크 복사</span></button>
+              <span class="share-status" role="status" aria-live="polite"></span>
+              <input type="url" readonly hidden aria-label="공유할 글 주소">
+            </div>
+          </div>
         </header>
+        <script type="module" src="${blog.baseurl}/blog-assets/share.js"></script>
         ${toc}
         <div class="prose">${post.html}</div>
         ${tagLinks(blog, post.tags, 'tags')}

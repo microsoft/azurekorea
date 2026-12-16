@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "GitHub Advanced Security의 Code Security로 구현하는 DevSecOps"
 author: taeyok  
 tag: [ Github, Security, GHAS, Code Scanning ]

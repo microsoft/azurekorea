@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure 네트워크 이해하기 (1/3)"
 author: annajeong
 tag: [ Azure, Azure Network, Azure Global Network, Azure Virtual Network ]

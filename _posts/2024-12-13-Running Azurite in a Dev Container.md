@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Dev 컨테이너에서 Azurite 실행하기"
 author: jyseong
 tag: [ Azurite, Dev Container ]

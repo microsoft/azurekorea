@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure에 GitLab Runner 배포하기: 단계별 가이드"
 author: jyseong
 tag: [ Azure Virtual Machines , Update ]

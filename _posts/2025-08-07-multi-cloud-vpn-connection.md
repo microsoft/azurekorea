@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "VPN 연결로 구성하는 안전한 멀티 클라우드 네트워크"
 author: annajeong
 tag: [ Azure, Azure Network, VirtualWAN, VPN, MultiCloud ]

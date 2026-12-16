@@ -1,15 +1,8 @@
 # Site
 name: "Azure Tech Blog KR"
-title: "Azure Tech Blog KR"
 description: "Microsoft Korea Azure 클라우드 사업부의 현직자들이 직접 쓰는 Korea Azure Tech Blog"
-logo: 'assets/images/logo.png'
-favicon: 'assets/images/logo.png'
 baseurl: /azurekorea
 google_analytics: 'G-7V4P8LC151'
-disqus: 'demowebsite'
-mailchimp-list: 'https://wowthemes.us11.list-manage.com/subscribe/post?u=8aeb20a530e124561927d3bd8&amp;id=8c3d2d214b'
-include: ["_pages"]
-permalink: /:title/
 
 # Authors
 authors:
@@ -158,57 +151,3 @@ authors:
     avatar: 'assets/images/profiles/junghunlee.jpg'
     email: junghunlee@microsoft.com
     description: "Sr Solution Engineer Manager at Microsoft Korea"
-
-# Plugins
-plugins:
-  - jekyll-paginate-v2
-  - jekyll-sitemap
-  - jekyll-feed
-  - jekyll-seo-tag
-
-# v2 기본 설정(페이지별로 덮어쓸 것)
-pagination:
-  enabled: true
-  per_page: 6
-  permalink: '/page/:num/'
-  title: ':title - page :num'
-  sort_field: 'date'
-  sort_reverse: true
-  trail:
-    before: 2
-    after: 2
-
-# 카테고리 자동 페이지(각 /category/:cat/ 생성)
-autopages:
-  enabled: true
-  categories:
-    enabled: false
-    layouts:
-      - categories
-    permalink: '/category/:cat/'
-    title: ':cat'
-  collections:
-    enabled: false
-  tags:
-    enabled: false
-    
-# Other
-markdown: kramdown
-
-kramdown:
-  input: GFM
-  hard_wrap: false
-  syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    block:
-      line_numbers: true
-
-# Adsense (change to "enabled" to activate, also your client id and ad slot. Create a new ad unit from your Adsense account to get the slot.)
-adsense: "disabled"
-adsense-data-ad-client: "ca-pub-3412143450191416"
-adsense-data-ad-slot: "1363087678"
-
-# Lazy Images ("enabled" or "disabled")
-lazyimages: "disabled"
-
-exclude: [changelog.md, LICENSE.txt, README.md, Gemfile, Gemfile.lock]

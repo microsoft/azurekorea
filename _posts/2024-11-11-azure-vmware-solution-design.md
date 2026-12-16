@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure VMware Solution 가용성 디자인 고려사항"
 author: shki
 tag: [ Azure, VMware, AVS]

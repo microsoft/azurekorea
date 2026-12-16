@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure ExpressRoute Direct: 개요"
 author: jyseong
 tag: [ Azure ExpressRoute Direct ]

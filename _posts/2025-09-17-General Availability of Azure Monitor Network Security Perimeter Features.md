@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure Monitor 네트워크 보안 경계(Network Security Perimeter) 기능 정식 지원(General Availability) 발표"
 author: jyseong
 tag: [ Azure Monitor Network Security Perimeter ]

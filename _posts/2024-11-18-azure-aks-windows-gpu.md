@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "[Public Preview] AKS용 Windows GPU 지원"
 author: taeyok
 tag: [AKS, Azure Kubernetes Service, GPU]

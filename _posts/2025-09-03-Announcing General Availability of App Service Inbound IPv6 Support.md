@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "앱 서비스(App Service) 인바운드 IPv6 지원(IPv6 Support) 정식 공개(General Availability)"
 author: jyseong
 tag: [ Azure App Service , IPv6 ]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "트랜드: 바이브 코딩(Vibe Coding)과 개발자의 미래"
 author: ilkim
 tag: [Vibe coding, GitHub Copilot, Generative AI, Developer]

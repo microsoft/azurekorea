@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure VM Hibernation 비활성화 및 Capacity Reservation 적용하기"
 author: wonsungso
 tag: [ Azure, Azure Virtual Machines, Capacity Reservation ]

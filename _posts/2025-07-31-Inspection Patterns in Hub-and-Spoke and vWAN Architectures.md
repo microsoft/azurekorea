@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "허브 앤 스포크(Hub-and-Spoke) 및 vWAN 아키텍처에서의 검사 패턴"
 author: jyseong
 tag: [ vWAN ]

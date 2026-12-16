@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure 서비스 그룹(Azure Service Groups) 공개 미리 보기(Public Preview) 발표"
 author: jyseong
 tag: [ Azure Service Groups ]

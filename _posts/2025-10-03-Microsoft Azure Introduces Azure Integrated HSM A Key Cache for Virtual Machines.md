@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Azure 통합 HSM 도입: 가상 머신을 위한 키 캐시"
 author: jyseong
 tag: [ HSM, Virtual machine ]

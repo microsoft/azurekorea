@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "VS Code를 활용하여 Azure API 호출하기"
 author: kyungbinoh
 tag: [ Azure, Azure API ]

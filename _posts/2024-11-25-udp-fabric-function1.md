@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Unified Data platform Fabric 기능 (1/4): 인증, 코파일럿, 리포팅"
 author: kiyoungkim
 tag: [ Azure, Microsoft Fabric ]

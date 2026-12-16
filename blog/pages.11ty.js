@@ -1,6 +1,6 @@
 import { anchor, canonical, card, escape, layout } from './views.mjs';
 
-const routes = ['/categories.html', '/tags', '/tags.html', '/about', '/about.html', '/404.html', '/search.html', '/feed.xml', '/sitemap.xml', '/robots.txt', '/search-index.json', '/SECURITY/', '/page2/'];
+const routes = ['/categories.html', '/tags', '/tags.html', '/about', '/about.html', '/404.html', '/search.html', '/feed.xml', '/sitemap.xml', '/robots.txt', '/search-index.json', '/browse-index.json', '/SECURITY/', '/page2/'];
 
 function grouped(blog, posts, field) {
   const groups = new Map();
@@ -29,9 +29,11 @@ export default class {
     const link = url => escape(canonical(blog, url));
     const latest = posts.slice(0, 20);
     switch (route) {
+      case '/browse-index.json':
+        return JSON.stringify(posts.map(post => ({ products: post.products, tags: post.tags, featured: Boolean(post.featured), card: card(blog, post) })));
       case '/search-index.json':
-        return JSON.stringify(posts.map(({ title, url, summary, date, tags, categories, searchText }) =>
-          ({ title, url: `${base}${url}`, summary: summary.slice(0, 170), date, terms: [...tags, ...categories].join(' '), searchText })));
+        return JSON.stringify(posts.map(({ title, url, summary, date, tags, categories, products, searchText }) =>
+          ({ title, url: `${base}${url}`, summary: summary.slice(0, 170), date, terms: [...products, ...tags, ...categories].join(' '), searchText })));
       case '/robots.txt':
         return `User-agent: *\nAllow: /\nSitemap: ${canonical(blog, '/sitemap.xml')}\n`;
       case '/sitemap.xml':
@@ -47,9 +49,9 @@ export default class {
     let url = route;
     if (route === '/categories.html' || route === '/tags' || route === '/tags.html') {
       const categories = route === '/categories.html';
-      title = categories ? '카테고리' : '태그';
+      title = categories ? '제품별 글' : '태그별 글';
       if (!categories) url = '/tags';
-      content = grouped(blog, posts, categories ? 'categories' : 'tags');
+      content = grouped(blog, posts, categories ? 'products' : 'tags');
     } else if (route === '/about' || route === '/about.html') {
       title = '블로그 소개';
       url = '/about';
@@ -65,7 +67,7 @@ export default class {
       title = '글 검색';
       content = `<form class="search-form" role="search"><input name="q" type="search" aria-label="검색어" placeholder="검색어" required><button>검색</button></form>
         <p id="search-status" role="status"></p><ul id="search-results" class="entry-list"></ul>
-        <noscript><p><a href="${base}/categories.html">카테고리에서 글 찾기</a></p></noscript>
+        <noscript><p><a href="${base}/categories.html">제품별 글</a></p></noscript>
         <script type="module" src="${base}/blog-assets/search.js"></script>`;
     } else {
       title = '페이지를 찾을 수 없습니다';

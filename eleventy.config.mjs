@@ -3,11 +3,12 @@ import { load } from 'js-yaml';
 import MarkdownIt from 'markdown-it';
 import { prepareArticle, listed } from './blog/views.mjs';
 import { listings } from './blog/listings.11ty.js';
+import { productsFor } from './blog/static/catalog.js';
 
 const markdown = new MarkdownIt({ html: true, linkify: true });
 
 export default function (eleventy) {
-  const site = load(readFileSync('_config.yml', 'utf8'));
+  const site = load(readFileSync('blog/site.yml', 'utf8'));
   eleventy.addGlobalData('blog', site);
   eleventy.addGlobalData('featureUpdates', () => {
     try { return JSON.parse(readFileSync('updates/latest.json', 'utf8')); }
@@ -31,8 +32,7 @@ export default function (eleventy) {
         throw new Error(`Invalid front matter in ${name}: ${error.message}`, { cause: error });
       }
       if (metadata?.published === false) return [];
-      const body = source.slice(front?.[0].length ?? 0)
-        .replace(/^[ \t]*\{%\s*(?:raw|endraw)\s*%\}[ \t]*$/gm, '');
+      const body = source.slice(front?.[0].length ?? 0);
       const article = prepareArticle(markdown.render(body), site.baseurl);
       return [{ ...metadata, ...article, date, slug,
         categories: listed(metadata?.categories ?? metadata?.category), tags: listed(metadata?.tags ?? metadata?.tag) }];
@@ -42,6 +42,7 @@ export default function (eleventy) {
       if (seen.has(post.slug)) post.slug = `${post.slug}-${post.date}`;
       seen.add(post.slug);
       post.url = `/${encodeURIComponent(post.slug)}/`;
+      post.products = productsFor(post);
     }
     return { posts, listings: listings(posts) };
   });
@@ -50,7 +51,7 @@ export default function (eleventy) {
   eleventy.addPassthroughCopy('favicon.ico');
   eleventy.addPassthroughCopy({ 'blog/static': 'blog-assets' });
   eleventy.addWatchTarget('_posts/');
-  eleventy.addWatchTarget('_config.yml');
+  eleventy.addWatchTarget('blog/site.yml');
   eleventy.addWatchTarget('updates/');
   return { dir: { input: 'blog', output: '_preview' }, pathPrefix: site.baseurl, templateFormats: ['11ty.js'] };
 }

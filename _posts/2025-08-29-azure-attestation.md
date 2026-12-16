@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Azure Attestation: Confidential VM 보안 검증"
 author: wonsungso
 tag: [Azure, Attestation, Confidential VM, MAA]

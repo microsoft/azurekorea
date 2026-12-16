@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Copilot 기반 AX Transformation: 업무형 AI Agent 전환을 위한 솔루션 가이드"
 author: jinsungpark
 tag: [ AX, AI Agent, Microsoft 365 Copilot, Copilot Studio, Power Platform ]

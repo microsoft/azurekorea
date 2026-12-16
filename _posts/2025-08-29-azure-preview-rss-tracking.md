@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Azure Preview 서비스 변경 사항을 RSS로 추적하기"
 author: wonsungso
 tag: [Azure, Preview, RSS, Updates, Useful Tips]

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "AI 에이전트의 새로운 시대: Microsoft Agent Framework (MAF) 공개"
 author: changjuahn
 tag: [Microsoft Agent Framework, AutoGen, Semantic Kernel, Azure AI Foundry, Agentic AI, Open Source]

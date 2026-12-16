@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "생성형 AI 앱 개발자라면 꼭 알아야 하는 Azure AI Search 만의 검색 향상 기능"
 author: ilkim
 tag: [Azure, Azure AI Search, Generative AI, RAG]

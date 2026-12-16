@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "제한된 네트워크 환경에서 구성하는 AI 기반 개발환경"
 author: haewonshin
 tag: [ GitHub Copilot, Copilot CLI, Codex CLI, Foundry Model]

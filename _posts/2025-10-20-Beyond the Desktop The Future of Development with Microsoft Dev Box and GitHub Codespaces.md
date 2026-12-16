@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "데스크톱을 넘어서: Microsoft Dev Box와 GitHub Codespaces로 여는 개발의 미래"
 author: jyseong
 tag: [ Microsoft Dev Box, Github Codespaces ]

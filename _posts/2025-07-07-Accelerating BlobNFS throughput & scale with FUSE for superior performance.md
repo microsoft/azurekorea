@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "📢 퍼블릭 프리뷰: FUSE 기반 BlobNFS 성능 및 확장성 향상"
 author: jyseong
 tag: [ azure blob storage, Azure HPC ]

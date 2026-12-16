@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "GitHub Universe 2025 핵심 정리: 에이전트 개발 시대의 본격 시작"
 author: changjuahn
 tag: [AI Coding Agent, Developer Productivity, GitHub, GitHub Cpilot]

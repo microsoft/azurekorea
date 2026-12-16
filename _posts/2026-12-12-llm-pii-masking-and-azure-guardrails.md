@@ -1,9 +1,9 @@
 ---
-layout: post
 title: "개인정보, 다 가리면 끝일까요? 법무 에이전트 앞에서 Azure PII를 시험하며 배운 것"
 author: changjuahn
 tag: [Azure AI Language, PII, Microsoft Foundry, Azure AI Content Safety, AI Agent]
 category: [Solution]
+featured: true
 image: assets/images/thumnails/changjuahn_261212_pii_masking_thumbnail.png
 ---
 

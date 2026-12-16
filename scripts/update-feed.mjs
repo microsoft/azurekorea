@@ -101,12 +101,13 @@ export async function restoreFeed({ directory = resolve('updates'), repository =
 }
 
 export async function syncFeed({ directory = resolve(process.env.UPDATES_DIR ?? 'updates'), now = new Date(), fetchImpl = fetch,
-  translate = text => translateText(text, fetchImpl), limit = 6 } = {}) {
+  translate = text => translateText(text, fetchImpl) } = {}) {
   const previous = await loadSnapshot(join(directory, 'latest.json'));
   const archive = await loadSnapshot(join(directory, 'all.json'));
   const response = await fetchImpl(feedUrl, { signal: AbortSignal.timeout(30_000), headers: { 'User-Agent': 'azurekorea-updates/1.0' } });
   if (!response.ok) throw new Error(`RSS HTTP ${response.status}`);
-  const incoming = parseFeed(await response.text()).slice(0, limit);
+  const cutoff = now.getTime() - 7 * 24 * 60 * 60 * 1000;
+  const incoming = parseFeed(await response.text()).filter(item => Date.parse(item.date) >= cutoff && Date.parse(item.date) <= now.getTime());
   const known = new Map([...previous.items, ...archive.items].map(item => [item.link, item]));
   const items = [];
   for (const item of incoming) {
@@ -130,7 +131,7 @@ export async function syncFeed({ directory = resolve(process.env.UPDATES_DIR ?? 
   const merged = new Map(known);
   for (const item of items) if (item.translated || !merged.get(item.link)?.translated) merged.set(item.link, item);
   const allItems = [...merged.values()].sort((first, second) => second.date.localeCompare(first.date));
-  const latestItems = allItems.filter(item => item.translated).slice(0, limit);
+  const latestItems = allItems.filter(item => item.translated && Date.parse(item.date) >= cutoff && Date.parse(item.date) <= now.getTime());
   const latest = items.some(item => item.translated) ? { ...snapshot, items: latestItems } : previous;
   await mkdir(join(directory, 'daily'), { recursive: true });
   await saveSnapshot(join(directory, 'daily', `${day}.json`), snapshot);

@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Fabric 작업 영역에서 고객 관리 키 지원 (정식 지원)"
 author: jyseong
 tag: [ microsoft fabric ]
