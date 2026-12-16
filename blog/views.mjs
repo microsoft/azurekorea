@@ -87,7 +87,7 @@ export function layout({ blog, production, title, url, description, image, artic
   <meta property="og:title" content="${pageTitle}"><meta property="og:type" content="${article ? 'article' : 'website'}">
   <meta property="og:url" content="${escape(canonical(blog, url))}"><meta property="og:image" content="${escape(shareImage)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="${base}/favicon.ico"><link rel="alternate" type="application/rss+xml" href="${base}/feed.xml" title="${name}">
+  <link rel="icon" type="image/png" href="${base}/assets/images/logo.png"><link rel="alternate" type="application/rss+xml" href="${base}/feed.xml" title="${name}">
   <link rel="stylesheet" href="${base}/blog-assets/site.css">
   ${tracking}
   ${diagrams ? `<script type="module" src="${base}/blog-assets/diagrams.js"></script>` : ''}
