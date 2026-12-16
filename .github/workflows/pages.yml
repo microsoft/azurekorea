@@ -2,7 +2,7 @@ name: Build & Deploy Eleventy
 
 on:
   push:
-    branches: [ main, copilot/eleventy-blog-preview ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
