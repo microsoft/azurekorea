@@ -1,8 +1,8 @@
-name: Build & Deploy Jekyll (custom plugins)
+name: Build & Deploy Eleventy
 
 on:
   push:
-    branches: [ main ]   # 기본 브랜치명에 맞게 변경
+    branches: [ main, copilot/eleventy-blog-preview ]
   workflow_dispatch:
 
 permissions:
@@ -21,31 +21,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          ruby-version: '3.3'
-          bundler-cache: false
+          node-version: '22'
 
-      - name: Install Bundler
-        run: gem install bundler
-
-      - name: Ensure linux platforms in lockfile
-        run: |
-          if [ -f Gemfile.lock ]; then
-            bundle lock --add-platform x86_64-linux || true
-            bundle lock --add-platform ruby || true
-          fi
-
-      - name: Bundle install
-        run: bundle install --jobs 4 --retry 3
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
 
       - name: Build site
-        run: bundle exec jekyll build --trace
+        run: npm run build
         env:
-          JEKYLL_ENV: production
+          NODE_ENV: production
 
       - name: Archive Pages artifact
-        run: tar --dereference --hard-dereference --directory _site -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+        run: tar --dereference --hard-dereference --directory _preview -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
