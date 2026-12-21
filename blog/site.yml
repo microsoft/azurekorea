@@ -6,6 +6,10 @@ google_analytics: 'G-EWH77L1HDW'
 
 # Authors
 authors:
+  freeman9844:
+    name: freeman9844
+    display_name: "이정운"
+    avatar: 'assets/images/profiles/freeman9844.jpg'
   annajeong:
     name: annajeong
     display_name: Boram Jeong
