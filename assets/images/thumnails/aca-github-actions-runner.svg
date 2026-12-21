@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title">
+  <title id="title">GitHub Actions self-hosted runners on Azure Container Apps Jobs</title>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#102646"/>
+      <stop offset="1" stop-color="#0A4773"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#background)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="80" y="108" fill="#9DDFFF" font-size="29" font-weight="700" letter-spacing="3">AZURE CONTAINER APPS JOBS</text>
+    <text x="80" y="219" fill="#FFFFFF" font-size="66" font-weight="700">Self-hosted runners</text>
+    <text x="82" y="279" fill="#D7EAFF" font-size="34">GitHub Actions · Architecture and validation</text>
+    <g stroke="#72CCFF" stroke-width="3" fill="#123754">
+      <rect x="80" y="370" width="290" height="122" rx="20"/>
+      <rect x="455" y="370" width="290" height="122" rx="20"/>
+      <rect x="830" y="370" width="290" height="122" rx="20"/>
+      <path d="M383 431h58m-12-12 12 12-12 12M758 431h58m-12-12 12 12-12 12" fill="none"/>
+    </g>
+    <g fill="#FFFFFF" font-size="30" font-weight="600" text-anchor="middle">
+      <text x="225" y="442">Actions queue</text>
+      <text x="600" y="442">ACA Event Job</text>
+      <text x="975" y="442">Ephemeral runner</text>
+    </g>
+  </g>
+</svg>
