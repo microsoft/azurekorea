@@ -42,7 +42,7 @@ toc: true
 | Azure Kubernetes Service(AKS) + Actions Runner Controller(ARC) | 이미 Kubernetes를 운영하고 있고 여러 저장소의 runner를 중앙에서 관리할 때       | 클러스터와 ARC를 함께 운영해야 합니다.                      |
 
 
-이번 아티클에서는 관리와 비용적 이점을 얻기 위해서 작업을 기다리는 동안 runner를 켜 두지 않도록 **ACA의 Consumption 프로필**을 사용했습니다. ACA 가 가진 가징 큰 이점은 대기열이 비고 진행 중인 작업도 끝나면 runner 는 0개로 줄어든다는 점입니다. CPU와 메모리는 [Job 복제본에 할당한 양과 실행 시간에 따라 과금](https://learn.microsoft.com/azure/container-apps/billing)되므로, 실행이 없는 동안에는 runner 컴퓨팅 비용이 발생하지 않기 때문에 배포가 간헐적이라면 대기 비용을 줄일 수 있고, 작업이 몰릴 때도 runner 전용 VM이나 Kubernetes 노드를 직접 증설할 필요가 없다는 이점을 가지고 있습니다.
+이번 아티클에서는 관리와 비용적 이점을 얻기 위해서 작업을 기다리는 동안 runner를 켜 두지 않도록 **ACA의 Consumption 프로필**을 사용했습니다. ACA 가 가진 가장 큰 이점은 대기열이 비고 진행 중인 작업도 끝나면 runner 는 0개로 줄어든다는 점입니다. CPU와 메모리는 [Job 복제본에 할당한 양과 실행 시간에 따라 과금](https://learn.microsoft.com/azure/container-apps/billing)되므로, 실행이 없는 동안에는 runner 컴퓨팅 비용이 발생하지 않기 때문에 배포가 간헐적이라면 대기 비용을 줄일 수 있고, 작업이 몰릴 때도 runner 전용 VM이나 Kubernetes 노드를 직접 증설할 필요가 없다는 이점을 가지고 있습니다.
 
 다만 **runner 실행 수가 0이라고 전체 비용이 0인 것은 아니며** ACR, 로그 수집·보존 등 주변 리소스 비용은 별도로 계산해야 합니다.
 
