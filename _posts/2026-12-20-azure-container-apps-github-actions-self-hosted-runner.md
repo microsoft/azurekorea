@@ -222,7 +222,7 @@ if git clone --config core.autocrlf=false \
       && tail -n +2 "$RUNNER_DIR/Dockerfile"
   } > "$RUNNER_DIR/Dockerfile.article" \
   && az acr build --resource-group "$RG" --registry "$ACR" \
-    --file Dockerfile.article --image "$IMAGE" "$RUNNER_DIR" \
+    --file "$RUNNER_DIR/Dockerfile.article" --image "$IMAGE" "$RUNNER_DIR" \
   && ACR_SERVER="$(az acr show --resource-group "$RG" --name "$ACR" \
     --query loginServer --output tsv)" && [[ -n "$ACR_SERVER" ]]; then
   printf 'runner 이미지 준비 완료: %s/%s\n' "$ACR_SERVER" "$IMAGE"
