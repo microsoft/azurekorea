@@ -1,8 +1,34 @@
 {
-  "generatedAt": "2026-12-20T21:06:36.058Z",
+  "generatedAt": "2026-12-21T21:05:30.588Z",
   "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
   "timeZone": "Asia/Seoul",
   "items": [
+    {
+      "title": "Generally Available: Vector data type support in mssql-python",
+      "summary": "mssql-python 1.20.0 adds native support for the SQL Server vector data type, including float32 and float16 vectors, bulk copy, and Arrow. Python applications can read and write embeddings natively instead of as JSON strings, giving them the foundation for",
+      "link": "https://azure.microsoft.com/updates?id=583697",
+      "date": "2026-12-21T17:59:04.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "0d4ecb03252434b4a74411ac77934ce68d8c23e0710484db42a8f03f5c597eee",
+      "titleKo": "일반 제공: mssql-python의 벡터 데이터 유형 지원",
+      "summaryKo": "mssql-python 1.20.0은 float32 및 float16 벡터, 대량 복사 및 Arrow를 포함한 SQL Server 벡터 데이터 유형에 대한 네이티브 지원을 추가합니다. Python 애플리케이션은 JSON 문자열 대신 네이티브 방식으로 임베딩을 읽고 쓸 수 있으므로 다음과 같은 기능을 위한 기반을 제공합니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Vector data type support in tedious for Node.js",
+      "summary": "The tedious driver for Node.js now supports the SQL Server vector data type. Applications can send vector parameters and read vector columns natively, giving Node.js and TypeScript libraries the foundation to support vector search on Azure SQL Database an",
+      "link": "https://azure.microsoft.com/updates?id=583702",
+      "date": "2026-12-21T17:58:24.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "9083cb59262004e76d5c2a27b7bc7fae21e605052e806c2d362d9337d2554006",
+      "titleKo": "일반 제공: Node.js용 Tedious에서 벡터 데이터 유형 지원",
+      "summaryKo": "이제 Node.js용 Tedious 드라이버가 SQL Server 벡터 데이터 유형을 지원합니다. 애플리케이션은 벡터 매개변수를 전송하고 벡터 열을 네이티브 방식으로 읽을 수 있으므로 Node.js 및 TypeScript 라이브러리가 Azure SQL Database에서 벡터 검색을 지원할 수 있는 기반을 제공합니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
     {
       "title": "Generally Available: Azure Databricks Private network gateway",
       "summary": "Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer's virtual network (VNet), and to networks connected to it, through a single managed gateway. Customers can",

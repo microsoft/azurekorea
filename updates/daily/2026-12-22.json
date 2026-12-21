@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-21T21:05:30.588Z",
+  "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+  "timeZone": "Asia/Seoul",
+  "items": [
+    {
+      "title": "Generally Available: Vector data type support in mssql-python",
+      "summary": "mssql-python 1.20.0 adds native support for the SQL Server vector data type, including float32 and float16 vectors, bulk copy, and Arrow. Python applications can read and write embeddings natively instead of as JSON strings, giving them the foundation for",
+      "link": "https://azure.microsoft.com/updates?id=583697",
+      "date": "2026-12-21T17:59:04.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "0d4ecb03252434b4a74411ac77934ce68d8c23e0710484db42a8f03f5c597eee",
+      "titleKo": "일반 제공: mssql-python의 벡터 데이터 유형 지원",
+      "summaryKo": "mssql-python 1.20.0은 float32 및 float16 벡터, 대량 복사 및 Arrow를 포함한 SQL Server 벡터 데이터 유형에 대한 네이티브 지원을 추가합니다. Python 애플리케이션은 JSON 문자열 대신 네이티브 방식으로 임베딩을 읽고 쓸 수 있으므로 다음과 같은 기능을 위한 기반을 제공합니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Vector data type support in tedious for Node.js",
+      "summary": "The tedious driver for Node.js now supports the SQL Server vector data type. Applications can send vector parameters and read vector columns natively, giving Node.js and TypeScript libraries the foundation to support vector search on Azure SQL Database an",
+      "link": "https://azure.microsoft.com/updates?id=583702",
+      "date": "2026-12-21T17:58:24.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "9083cb59262004e76d5c2a27b7bc7fae21e605052e806c2d362d9337d2554006",
+      "titleKo": "일반 제공: Node.js용 Tedious에서 벡터 데이터 유형 지원",
+      "summaryKo": "이제 Node.js용 Tedious 드라이버가 SQL Server 벡터 데이터 유형을 지원합니다. 애플리케이션은 벡터 매개변수를 전송하고 벡터 열을 네이티브 방식으로 읽을 수 있으므로 Node.js 및 TypeScript 라이브러리가 Azure SQL Database에서 벡터 검색을 지원할 수 있는 기반을 제공합니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Azure Databricks Private network gateway",
+      "summary": "Private network gateway for Azure Databricks is now generally available. It connects Azure Databricks serverless compute to resources in a customer's virtual network (VNet), and to networks connected to it, through a single managed gateway. Customers can",
+      "link": "https://azure.microsoft.com/updates?id=583590",
+      "date": "2026-12-18T18:22:05.000Z",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "sourceHash": "6797c99e3498cc06f95d1e26f4ac4e33bfab003c1f18676fcd543681192d2e40",
+      "titleKo": "일반 제공: Azure Databricks 사설 네트워크 게이트웨이",
+      "summaryKo": "Azure Databricks용 프라이빗 네트워크 게이트웨이가 이제 정식으로 제공됩니다. Azure Databricks 서버리스 컴퓨팅을 단일 관리형 게이트웨이를 통해 고객의 가상 네트워크(VNet) 및 여기에 연결된 네트워크의 리소스에 연결합니다. 고객은 다음을 수행할 수 있습니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Service Tags for Inbound Access Rules in network security perimeter",
+      "summary": "Announcing the GA of 'Service Tags as inbound rules' support for third-party (3P) customers in Azure network security perimeter. Service Tags support for Third-Party (3P) resources in Azure network security perimeter is now generally available. This capab",
+      "link": "https://azure.microsoft.com/updates?id=583641",
+      "date": "2026-12-17T19:46:21.000Z",
+      "status": "Launched",
+      "category": "Networking",
+      "sourceHash": "dbc43bb970a3bf2cc4e7160673f242c0c30f94e29221fa29ece5f7f41b708e6a",
+      "titleKo": "일반 제공: 네트워크 보안 경계의 인바운드 액세스 규칙에 대한 서비스 태그",
+      "summaryKo": "Azure 네트워크 보안 경계에서 서드 파티(3P) 고객을 위한 '인바운드 규칙으로서의 서비스 태그' 지원의 GA를 발표합니다. Azure 네트워크 보안 경계 내의 서드 파티(3P) 리소스에 대한 서비스 태그 지원이 이제 정식으로 제공됩니다. 이 기능은",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+      "summary": "A new agent skill for GitHub Copilot, Claude Code, Codex, and Cursor migrates .NET applications from System.Data.SqlClient to Microsoft.Data.SqlClient, or upgrades older Microsoft.Data.SqlClient versions. It builds a baseline, maps release-note changes to",
+      "link": "https://azure.microsoft.com/updates?id=583435",
+      "date": "2026-12-17T18:17:28.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "88fbf072dd09c40021c86fd53c2de69a78a3ecff32026001b2e0a604c70aa81d",
+      "titleKo": "일반 제공: SqlClient | SDS에서 MDS로의 마이그레이션 및 MDS에서 최신 MDS로의 마이그레이션을 위한 AI 기술",
+      "summaryKo": "GitHub Copilot, Claude Code, Codex 및 Cursor를 위한 새로운 에이전트 기술은 .NET 애플리케이션을 System.Data.SqlClient에서 Microsoft.Data.SqlClient로 마이그레이션하거나 이전 Microsoft.Data.SqlClient 버전을 업그레이드합니다. 이 기능은 기준선을 구축하고 릴리스 노트 변경 사항을",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters",
+      "summary": "CDC is now available in public preview for elastic clusters in Azure Database for PostgreSQL. You can capture and stream inserts, updates, and deletes from distributed PostgreSQL tables, enabling downstream systems to process incremental changes without r",
+      "link": "https://azure.microsoft.com/updates?id=571509",
+      "date": "2026-12-17T16:34:18.000Z",
+      "status": "In preview",
+      "category": "Databases",
+      "sourceHash": "fd3c66aa7e11b973daa922bbb97733a6f36abb018a86e79fb646b7b3163b02f5",
+      "titleKo": "퍼블릭 프리뷰: Azure Database for PostgreSQL 탄력적 클러스터용 데이터 변경 캡처(CDC)",
+      "summaryKo": "이제 Azure Database for PostgreSQL의 탄력적 클러스터에서 CDC를 공개 미리 보기로 이용할 수 있습니다. 분산된 PostgreSQL 테이블에서 삽입, 업데이트 및 삭제를 캡처하고 스트리밍할 수 있으므로 다운스트림 시스템이 r 없이 증분 변경 사항을 처리할 수 있습니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    },
+    {
+      "title": "Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal",
+      "summary": "Use the *replication_lag_seconds* metric in Azure Monitor to determine the length of time a secondary lags behind the primary database.Learn more.",
+      "link": "https://azure.microsoft.com/updates?id=583252",
+      "date": "2026-12-15T19:03:39.000Z",
+      "status": "Launched",
+      "category": "Databases",
+      "sourceHash": "1f93f3f37532cd811d286fba4a98f9eb25bc67cd68dc9edcf35ef7cfdffcdba3",
+      "titleKo": "일반 제공: Azure 포털에서 Azure SQL Database 지리적 복제본의 동기화 지연 측정",
+      "summaryKo": "Azure Monitor에서 *replication_lag_seconds* 지표를 사용하여 보조 데이터베이스가 기본 데이터베이스보다 얼마나 뒤처지는지 확인합니다. 자세히 알아보기.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    }
+  ]
+}
