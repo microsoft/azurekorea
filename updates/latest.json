@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:05:30.588Z",
+  "generatedAt": "2026-12-22T21:05:21.199Z",
   "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
   "timeZone": "Asia/Seoul",
   "items": [
@@ -78,19 +78,6 @@
       "sourceHash": "fd3c66aa7e11b973daa922bbb97733a6f36abb018a86e79fb646b7b3163b02f5",
       "titleKo": "퍼블릭 프리뷰: Azure Database for PostgreSQL 탄력적 클러스터용 데이터 변경 캡처(CDC)",
       "summaryKo": "이제 Azure Database for PostgreSQL의 탄력적 클러스터에서 CDC를 공개 미리 보기로 이용할 수 있습니다. 분산된 PostgreSQL 테이블에서 삽입, 업데이트 및 삭제를 캡처하고 스트리밍할 수 있으므로 다운스트림 시스템이 r 없이 증분 변경 사항을 처리할 수 있습니다.",
-      "translated": true,
-      "translatedBy": "mymemory"
-    },
-    {
-      "title": "Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal",
-      "summary": "Use the *replication_lag_seconds* metric in Azure Monitor to determine the length of time a secondary lags behind the primary database.Learn more.",
-      "link": "https://azure.microsoft.com/updates?id=583252",
-      "date": "2026-12-15T19:03:39.000Z",
-      "status": "Launched",
-      "category": "Databases",
-      "sourceHash": "1f93f3f37532cd811d286fba4a98f9eb25bc67cd68dc9edcf35ef7cfdffcdba3",
-      "titleKo": "일반 제공: Azure 포털에서 Azure SQL Database 지리적 복제본의 동기화 지연 측정",
-      "summaryKo": "Azure Monitor에서 *replication_lag_seconds* 지표를 사용하여 보조 데이터베이스가 기본 데이터베이스보다 얼마나 뒤처지는지 확인합니다. 자세히 알아보기.",
       "translated": true,
       "translatedBy": "mymemory"
     }
