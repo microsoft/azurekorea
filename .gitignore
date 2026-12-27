@@ -1,4 +1,6 @@
 _preview/
+/scripts/dev.mjs
+/.github/copilot-instructions.md
 node_modules/
 .tsupgrader/runtime-validation/
 .DS_Store
