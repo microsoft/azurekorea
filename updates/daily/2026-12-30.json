@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-29T21:05:34.625Z",
+  "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+  "timeZone": "Asia/Seoul",
+  "items": [
+    {
+      "title": "Public Preview: One click upgrade to Hyperscale",
+      "summary": "The new upgrade to Azure SQL Database Hyperscale experience in SQL Server Management Studio (SSMS) provides an integrated, end-to-end path to modernize SQL Server databases to Azure. Directly from SSMS, you can assess your databases for Hyperscale readine",
+      "link": "https://azure.microsoft.com/updates?id=583246",
+      "date": "2026-12-28T16:59:02.000Z",
+      "status": "In preview",
+      "category": "Databases",
+      "sourceHash": "9b30779a092c27f33e0a92f1ab336175b982c3e528142c0bb6d30be355169570",
+      "titleKo": "퍼블릭 프리뷰: 하이퍼스케일로 원클릭 업그레이드",
+      "summaryKo": "SQL Server Management Studio(SSMS)의 Azure SQL Database Hyperscale 환경에 대한 새로운 업그레이드는 SQL Server 데이터베이스를 Azure로 현대화할 수 있는 통합된 엔드투엔드 경로를 제공합니다. SSMS에서 직접 데이터베이스의 하이퍼스케일 준비 상태를 평가할 수 있습니다.",
+      "translated": true,
+      "translatedBy": "mymemory"
+    }
+  ]
+}
